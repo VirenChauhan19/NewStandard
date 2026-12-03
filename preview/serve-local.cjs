@@ -3,10 +3,11 @@ const { createReadStream } = require('node:fs');
 const { stat } = require('node:fs/promises');
 const path = require('node:path');
 
+require('./build-pages.cjs');
+
 const host = '127.0.0.1';
-const port = 4173;
-const assetDirectory = path.resolve(__dirname, '../assets');
-const mediaDirectory = path.join(__dirname, 'media');
+const port = Number(process.env.NS_PREVIEW_PORT || 4173);
+const output = path.resolve(__dirname, '../_site');
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -16,6 +17,7 @@ const contentTypes = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 const server = http.createServer(async (request, response) => {
@@ -25,10 +27,10 @@ const server = http.createServer(async (request, response) => {
   }
 
   const pathname = request.url.split('?')[0];
-  const resource = /^\/(assets|media)\/([a-zA-Z0-9_-][a-zA-Z0-9_.-]*)$/.exec(pathname);
-  const file = pathname === '/' || pathname === '/index.html'
-    ? path.join(__dirname, 'index.html')
-    : resource && path.join(resource[1] === 'media' ? mediaDirectory : assetDirectory, resource[2]);
+  const resource = /^\/((?:assets\/|media\/)?[\w-][\w.-]*\.(?:html|css|js|jpg|png|svg|webp|woff2|txt))$/.exec(pathname);
+  const file = pathname === '/'
+    ? path.join(output, 'index.html')
+    : resource && path.join(output, resource[1]);
   const contentType = file && contentTypes[path.extname(file)];
   const info = contentType && await stat(file).catch(() => null);
 

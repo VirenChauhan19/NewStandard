@@ -10,9 +10,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="media/new-standard-touch-icon.png">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="../assets/new-standard.css">
+<link rel="stylesheet" href="preview-pages.css">
 <style>
 :root{--font-body-scale:1;--font-heading-scale:1;--font-body-family:Arial,sans-serif;--font-heading-family:Arial,sans-serif;--font-body-style:normal;--font-body-weight:400;--font-heading-style:normal;--font-heading-weight:700;--gradient-background:#f4f2ec;--color-background:244,242,236;--color-foreground:23,23,20;--color-shadow:23,23,20;--color-button:23,23,20;--color-button-text:244,242,236;--color-link:23,23,20;--color-badge-foreground:244,242,236;--color-badge-background:23,23,20;--color-badge-border:23,23,20;--alpha-button-background:1;--alpha-button-border:1;--inputs-border-width:1px;--inputs-border-opacity:1;--inputs-margin-offset:0px;--inputs-radius:0px;--inputs-radius-outset:0px;--inputs-shadow-opacity:0;--page-width:160rem;--page-width-margin:0rem}
-html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-sizing:inherit}body{display:flex;flex-direction:column;min-height:100%;margin:0;font-size:1.6rem} #store-preview{margin:auto;background:var(--ns-paper);color:var(--ns-ink);border:1px solid var(--ns-line);padding:2.5rem;max-width:min(40rem,90vw)}#store-preview::backdrop{background:rgb(0 0 0 /.5)}
+html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-sizing:inherit}body{display:flex;flex-direction:column;min-height:100%;margin:0;font-size:1.6rem}
 .ns-demo-wordmark{display:inline-flex;align-items:center;gap:1rem;flex-direction:row}
 .ns-demo-wordmark__image{display:block;width:4.8rem;height:4.8rem;object-fit:contain}
 .ns-demo-wordmark__text{display:flex;flex-direction:column}
@@ -28,7 +29,7 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 .ns-drop .ns-demo-drop-note{margin:0;color:var(--ns-muted);font-size:1.1rem}
 .ns-drop .ns-product__media{aspect-ratio:4/5;background:#e8e5df}
 .ns-drop .ns-product__media img{width:79%;height:73%;margin:auto;object-fit:contain;filter:drop-shadow(0 .6rem .65rem rgb(37 31 26 / .12))}
-.ns-drop .ns-product__media .ns-apparel-shorts{width:81%;height:61%}
+.ns-drop .ns-product__media[data-garment="running-shorts"] img{width:81%;height:61%}
 .ns-drop .ns-product__info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.7rem}
 .ns-drop .ns-product__info span{color:var(--ns-ink);font-variant-numeric:tabular-nums}
 .ns-drop .ns-product__status{font-size:1.12rem}
@@ -67,12 +68,13 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 @media(max-width:359px){.ns-hero .ns-actions{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="../assets/new-standard.js" defer></script>
+<script src="storefront.js" defer></script>
 <noscript><style>.ns-demo-film{pointer-events:none}.ns-demo-film__play{display:none}</style></noscript>
 
 </head>
-<body class="ns-theme ns-custom-type gradient">
+<body class="ns-theme ns-custom-type gradient" data-preview-page="home">
 <a class="skip-to-content-link button visually-hidden" href="#MainContent">Skip to content</a>
-<div id="shopify-section-header" class="shopify-section ns-header-section"><link rel="stylesheet" href="../assets/component-search.css">
+<div id="shopify-section-header" class="shopify-section ns-header-section">
 
 <header class="ns-header ns-header--overlay" data-ns-header>
   <div class="ns-wrap ns-header__inner">
@@ -86,10 +88,10 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
       <nav class="ns-mobile-menu__panel" aria-label="Mobile navigation">
         <ul class="ns-menu" role="list">
   
-    <li><a href="#drop">Shop</a></li>
-    <li><a href="index.html#story">About</a></li>
-    <li><a href="index.html#community">Community</a></li>
-    <li><a href="index.html#events">Events</a></li>
+    <li><a href="shop.html" data-ns-nav="shop">Shop</a></li>
+    <li><a href="about.html" data-ns-nav="about">About</a></li>
+    <li><a href="community.html" data-ns-nav="community">Community</a></li>
+    <li><a href="events.html" data-ns-nav="events">Events</a></li>
   
 </ul>
 
@@ -103,10 +105,10 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 
     <nav class="ns-header__nav" aria-label="Main navigation"><ul class="ns-menu" role="list">
   
-    <li><a href="#drop">Shop</a></li>
-    <li><a href="index.html#story">About</a></li>
-    <li><a href="index.html#community">Community</a></li>
-    <li><a href="index.html#events">Events</a></li>
+    <li><a href="shop.html" data-ns-nav="shop">Shop</a></li>
+    <li><a href="about.html" data-ns-nav="about">About</a></li>
+    <li><a href="community.html" data-ns-nav="community">Community</a></li>
+    <li><a href="events.html" data-ns-nav="events">Events</a></li>
   
 </ul>
 </nav>
@@ -116,10 +118,10 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 
 
       
-      <a href="#store-preview" data-store-preview class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="cart.html" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble" data-ns-nav="cart" aria-label="Cart">
         <span class="svg-wrapper"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart-empty" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/></svg>
 </span>
-        <span class="visually-hidden">Cart</span>
+        <span class="cart-count-bubble" data-cart-count aria-hidden="true" hidden></span>
         
       </a>
     </div>
@@ -139,8 +141,8 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 STANDARD.</h1>
       <p class="ns-hero__text">More than miles. More than racing.</p>
       <div class="ns-actions">
-        <a class="ns-button ns-button--light" href="#drop">Explore the Drop</a>
-        <a class="ns-button ns-button--outline" href="#story">Discover Our Story</a>
+        <a class="ns-button ns-button--light" href="shop.html">Explore the Drop</a>
+        <a class="ns-button ns-button--outline" href="about.html">Discover Our Story</a>
       </div>
     </div>
     
@@ -159,40 +161,7 @@ STANDARD.</h1>
         </div>
         <p class="ns-demo-drop-note">Concept apparel &middot; Sample pricing</p>
       </div>
-      <div class="ns-product-grid">
-        <article class="ns-product">
-          <div class="ns-product__media">
-            <!-- GraphicBurger, https://graphicburger.com/tank-top-psd-mockup/ -->
-            <img src="media/drop-catalog-singlet.webp" width="605" height="900" alt="Charcoal sleeveless singlet shown flat from the front" loading="lazy">
-          </div>
-          <div class="ns-product__info"><h3>Race Singlet</h3><span>$68</span></div>
-          <p class="ns-product__status">Charcoal</p>
-        </article>
-        <article class="ns-product">
-          <div class="ns-product__media">
-            <!-- CRogers, https://purepng.com/photo/30894/clothing-white-tshirt -->
-            <img src="media/drop-catalog-tee.webp" width="860" height="845" alt="White short-sleeve crewneck tee shown flat from the front" loading="lazy">
-          </div>
-          <div class="ns-product__info"><h3>Performance Tee</h3><span>$54</span></div>
-          <p class="ns-product__status">White</p>
-        </article>
-        <article class="ns-product">
-          <div class="ns-product__media">
-            <img class="ns-apparel-shorts" src="media/drop-catalog-shorts.webp" width="640" height="530" alt="Black running shorts with a gathered waistband shown flat from the front" loading="lazy">
-          </div>
-          <div class="ns-product__info"><h3>Running Shorts</h3><span>$72</span></div>
-          <p class="ns-product__status">Black</p>
-        </article>
-        <article class="ns-product">
-          <div class="ns-product__media">
-            <!-- MockupTree, https://mockuptree.com/free/front-hoodie-mockup/ -->
-            <img src="media/drop-catalog-hoodie.webp" width="741" height="900" alt="Gray pullover hoodie with drawstrings and a front pocket shown flat" loading="lazy">
-          </div>
-          <div class="ns-product__info"><h3>Club Hoodie</h3><span>$92</span></div>
-          <p class="ns-product__status">Gray</p>
-        </article>
-      </div>
-      <p class="ns-demo-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Running-shorts-black.png">Shorts photo by Clemens Pfeiffer</a> · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a> · Retouched</p>
+      <!-- PREVIEW_CATALOG -->
     </div>
   </section>
 </div>
@@ -207,7 +176,7 @@ STANDARD.</h1>
 SOMETHING<br />
 GREATER.</h2>
     <div class="ns-prose rte"><p>We started with a few friends and a common route. We kept coming back for the company, the honest miles, and the feeling that there was a little more in us.</p><p>That’s still the club today.</p></div>
-    <a class="ns-text-link" href="#community">Meet the community <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a>
+    <a class="ns-text-link" href="community.html">Meet the community <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a>
     
   </div>
 </section>
@@ -218,56 +187,15 @@ GREATER.</h2>
       <div>
         <p class="ns-kicker ns-kicker--line">NEW STANDARD TRACK CLUB</p>
         <h2 id="EventsHeading-community" class="ns-display ns-section-title">RUN WITH US.</h2>
-        <p class="ns-intro">Club runs, track nights, and race weekends. Find us at the next start line.</p>
+        <p class="ns-intro">Club runs, track nights, and race weekends. Explore a sample week with the club.</p>
       </div>
+      <a class="ns-text-link" href="events.html">View the calendar</a>
       
     </div>
     <div id="events">
       
         
-          <ul class="ns-events" role="list"><li class="ns-event" >
-  <div class="ns-event__when">
-    <span class="ns-kicker">GROUP RUN</span>
-    
-      <span>Example session · Saturdays at 8:00 AM</span>
-    
-  </div>
-  <div class="ns-event__details">
-    <h3>Saturday Long Run</h3>
-    <p class="ns-event__location">Riverside Trailhead <span aria-hidden="true">/</span> 8–12 mi</p>
-    <p>An out-and-back with a regroup at the halfway point.</p>
-  </div>
-  
-</li>
-<li class="ns-event" >
-  <div class="ns-event__when">
-    <span class="ns-kicker">TRACK NIGHT</span>
-    
-      <span>Example session · Wednesdays at 6:30 PM</span>
-    
-  </div>
-  <div class="ns-event__details">
-    <h3>Under the Lights</h3>
-    <p class="ns-event__location">Eastside Track <span aria-hidden="true">/</span> 60 min</p>
-    <p>Warm up together, then choose a pace group for intervals.</p>
-  </div>
-  
-</li>
-<li class="ns-event" >
-  <div class="ns-event__when">
-    <span class="ns-kicker">RACE MEETUP</span>
-    
-      <span>Example meetup · Sunday at 7:00 AM</span>
-    
-  </div>
-  <div class="ns-event__details">
-    <h3>Race Morning Shakeout</h3>
-    <p class="ns-event__location">Start Village <span aria-hidden="true">/</span> 3 mi</p>
-    <p>A short shakeout before the start corrals open.</p>
-  </div>
-  
-</li>
-</ul>
+          <!-- PREVIEW_EVENTS -->
         
       
     </div>
@@ -344,7 +272,7 @@ THE STANDARD.</h2>
             <nav aria-label="SHOP" >
               <h2 class="ns-kicker">SHOP</h2>
               <ul role="list">
-                <li><a href="#drop">All apparel</a></li>
+                <li><a href="shop.html">All apparel</a></li>
               </ul>
             </nav>
           
@@ -354,7 +282,9 @@ THE STANDARD.</h2>
             <nav aria-label="THE CLUB" >
               <h2 class="ns-kicker">THE CLUB</h2>
               <ul role="list">
-                <li><a href="index.html#community">Run with us</a></li>
+                <li><a href="about.html">Our story</a></li>
+                <li><a href="community.html">Run with us</a></li>
+                <li><a href="events.html">Events</a></li>
               </ul>
             </nav>
           
@@ -379,5 +309,5 @@ THE STANDARD.</h2>
   </div>
 </footer>
 </div>
-<dialog id="store-preview"><h2>Shopify cart</h2><p>The cart opens when the theme is connected to a Shopify store.</p><form method="dialog"><button class="ns-button">Close</button></form></dialog><script>document.querySelector('[data-store-preview]').addEventListener('click',event=>{event.preventDefault();document.querySelector('#store-preview').showModal();});</script>
+<!-- PREVIEW_CATALOG_DATA -->
 </body></html>

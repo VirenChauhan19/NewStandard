@@ -2,15 +2,15 @@
 
 An independent running club and apparel storefront concept built on [Shopify Dawn v15.5.0](https://github.com/Shopify/dawn/releases/tag/v15.5.0). The theme uses Liquid, JSON templates, CSS, and vanilla JavaScript. Shopify handles the catalog, inventory, checkout, customer accounts, and contact and newsletter submissions.
 
-- [Open the local homepage preview](preview/index.html) in a browser. It shows the design using concept data. The full shopping and signup flows run in a connected Shopify store.
+- Run `node preview/serve-local.cjs` and open [the localhost preview](http://localhost:4173/). It includes concept apparel, example events, and a browser-only demo cart. The full shopping and signup flows run in a connected Shopify store.
 - [Merchant guide and event setup](docs/merchant-guide.md)
 - [Sample product CSV](fixtures/sample-products.csv)
 
 ## GitHub Pages preview
 
-The [public storefront preview](https://virenchauhan19.github.io/NewStandard/) deploys from `main` through [GitHub Actions](.github/workflows/pages.yml). It serves the static presentation, apparel previews, and the embedded YouTube film. Shopify powers commerce in a connected store.
+The [public storefront preview](https://virenchauhan19.github.io/NewStandard/) deploys from `main` through [GitHub Actions](.github/workflows/pages.yml). It includes separate Shop, About, Community, Events, product, and demo cart pages. The home page includes the embedded YouTube film. Shopify powers commerce in a connected store.
 
-Edit `preview/index.html` for presentation changes. Public images are taken from `preview/pages-media`, with [credits](preview/pages-media-credits.txt). The localhost presentation’s private media folder is ignored by Git. Run `node preview/build-pages.cjs` to assemble the Pages artifact in `_site`.
+Edit `preview/index.html` for the homepage and shared navigation, or `preview/pages.cjs` for the other pages, concept catalog, and sample schedule. Localhost and GitHub Pages use the same build and images from `preview/pages-media`, with [credits](preview/pages-media-credits.txt). Run `node preview/build-pages.cjs` to assemble the Pages artifact in `_site`.
 
 ## Run against a Shopify store
 
