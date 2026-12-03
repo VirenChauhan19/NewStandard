@@ -22,7 +22,7 @@
 
     {% if teammates.size > 0 %}
       <nav class="ns-wrap ns-team-gear__roster-nav" aria-label="Athlete roster">
-        <ul class="ns-team-gear__roster-grid" role="list">
+        <ul class="ns-team-gear__roster-grid" role="list" data-ns-reveal="stagger">
           {% for teammate in teammates %}
             {%- liquid
               assign href = '#Gear-' | append: section.id | append: '-' | append: teammate.id
@@ -52,7 +52,7 @@
     -%}
     <section class="ns-wrap ns-team-gear__profile" id="{{ profile_id }}" tabindex="-1" aria-labelledby="{{ profile_id }}-title" {{ teammate.shopify_attributes }}>
       <nav class="ns-team-gear__profile-nav" aria-label="Athlete profiles"{% if anchor != blank %} id="{{ anchor }}" tabindex="-1"{% endif %}>
-        <a class="ns-team-gear__back" href="#gear-roster"><span aria-hidden="true">←</span> All athletes</a>
+        <a class="ns-team-gear__back" href="#gear-roster">{% render 'ns-link-arrow', direction: 'back' %} All athletes</a>
         <ul role="list">
           {% for member in teammates %}
             <li>
@@ -91,7 +91,7 @@
                   <h3>{{ item.settings.title | escape }}</h3>
                   {% if item.settings.offer != blank %}<p class="ns-team-gear__offer">{{ item.settings.offer | escape }}</p>{% endif %}
                   <span class="ns-team-gear__destination">
-                    {% if item.settings.brand != blank %}Shop {{ item.settings.brand | escape }}{% else %}View product{% endif %} <span aria-hidden="true">↗</span>
+                    {% if item.settings.brand != blank %}Shop {{ item.settings.brand | escape }}{% else %}View product{% endif %} {% render 'ns-link-arrow', direction: 'external' %}
                   </span>
                 </a>
               </li>

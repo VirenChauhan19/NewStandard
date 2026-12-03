@@ -33,7 +33,7 @@
     </div>
     <div id="{% if request.page_type == 'index' %}events{% else %}Events-{{ section.id }}{% endif %}">
       {% if event_keys.size > 0 %}
-        <ul class="ns-events" role="list">
+        <ul class="ns-events" role="list" data-ns-reveal="stagger">
           {% for key in event_keys limit: section.settings.limit %}
             {% assign index = key | split: ':' | last | plus: 0 %}
             {% render 'ns-event-card', event: entries[index] %}
@@ -41,7 +41,7 @@
         </ul>
       {% elsif definition.values_count == 0 or definition == blank %}
         {% if section.settings.samples and section.blocks.size > 0 %}
-          <ul class="ns-events" role="list">{% for block in section.blocks %}{% render 'ns-event-card', block: block %}{% endfor %}</ul>
+          <ul class="ns-events" role="list" data-ns-reveal="stagger">{% for block in section.blocks %}{% render 'ns-event-card', block: block %}{% endfor %}</ul>
         {% else %}
           <p class="ns-empty">{{ section.settings.empty_text | escape }}</p>
         {% endif %}

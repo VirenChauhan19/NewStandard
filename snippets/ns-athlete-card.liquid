@@ -5,9 +5,9 @@
   <span class="ns-team-gear__roster-copy">
     <span class="ns-display ns-team-gear__roster-name">{{ title | escape }}</span>
     {% if action != blank %}
-      <span class="ns-team-gear__roster-action">{{ action | escape }} <span aria-hidden="true">→</span></span>
+      <span class="ns-team-gear__roster-action">{{ action | escape }} {% render 'ns-link-arrow' %}</span>
     {% else %}
-      <span class="ns-athlete-shop__arrow" aria-hidden="true">→</span>
+      {% render 'ns-link-arrow' %}
     {% endif %}
   </span>
 </a>

@@ -7,7 +7,7 @@
   <section class="ns-athlete-shop" aria-labelledby="AthleteShop-{{ section.id }}">
     <div class="ns-wrap">
       <h2 class="ns-display ns-athlete-shop__title" id="AthleteShop-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      <ul class="ns-team-gear__roster-grid" role="list">
+      <ul class="ns-team-gear__roster-grid" role="list" data-ns-reveal="stagger">
         {% for block in section.blocks %}
           {%- liquid
             assign name = block.settings.athlete | capitalize

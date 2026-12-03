@@ -1,6 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const arrowIcon = fs.readFileSync(path.join(__dirname, '../assets/icon-arrow.svg'), 'utf8').trim();
+
 const gearTemplate = JSON.parse(fs.readFileSync(path.join(__dirname, '../templates/page.team-gear.json'), 'utf8')
   .replace(/^\s*\/\*[\s\S]*?\*\//, ''));
 const teamGear = gearTemplate.sections.gear;
@@ -58,7 +60,7 @@ function image(product, loading) {
 
 function cards(loading) {
   return `
-    <div class="ns-product-grid">
+    <div class="ns-product-grid" data-ns-reveal="stagger">
       ${products.map((product) => `
         <article class="ns-product">
           <a class="ns-product__link" href="${product.id}.html">
@@ -76,6 +78,10 @@ function escapeHtml(value = '') {
   return value.replace(/[&<>"']/g, (character) => entities[character]);
 }
 
+function linkArrow(direction) {
+  return `<span class="ns-link-arrow${direction ? ` ns-link-arrow--${direction}` : ''}" aria-hidden="true">${arrowIcon}</span>`;
+}
+
 function athleteCard({ href, title, imageAsset, action }) {
   const image = imageAsset
     ? `<img src="assets/${escapeHtml(imageAsset)}" width="960" height="720" alt="" loading="${action ? 'eager' : 'lazy'}" decoding="async">`
@@ -87,8 +93,8 @@ function athleteCard({ href, title, imageAsset, action }) {
         <span class="ns-team-gear__roster-copy">
           <span class="ns-display ns-team-gear__roster-name">${escapeHtml(title)}</span>
           ${action
-            ? `<span class="ns-team-gear__roster-action">${escapeHtml(action)} <span aria-hidden="true">→</span></span>`
-            : '<span class="ns-athlete-shop__arrow" aria-hidden="true">→</span>'}
+            ? `<span class="ns-team-gear__roster-action">${escapeHtml(action)} ${linkArrow()}</span>`
+            : linkArrow()}
         </span>
       </a>
     </li>`;
@@ -104,7 +110,7 @@ function renderHomeAthleteShop() {
     <section class="ns-athlete-shop" aria-labelledby="athlete-shop-title">
       <div class="ns-wrap">
         <h2 class="ns-display ns-athlete-shop__title" id="athlete-shop-title">Shop by athlete</h2>
-        <ul class="ns-team-gear__roster-grid" role="list">
+        <ul class="ns-team-gear__roster-grid" role="list" data-ns-reveal="stagger">
           ${featured.map(({ id, settings }) => athleteCard({
             href: `team-gear.html#${id}`,
             title: `Shop ${(settings.name || settings.athlete).split(' ')[0]}`,
@@ -131,7 +137,7 @@ function renderTeamGear() {
         </header>
         ${teammates.length ? `
           <nav class="ns-wrap ns-team-gear__roster-nav" aria-label="Athlete roster">
-            <ul class="ns-team-gear__roster-grid" role="list">
+            <ul class="ns-team-gear__roster-grid" role="list" data-ns-reveal="stagger">
               ${teammates.map(({ id, settings }) => athleteCard({
                 href: `#${id}`,
                 title: settings.name || 'Teammate',
@@ -147,7 +153,7 @@ function renderTeamGear() {
         return `
           <section class="ns-wrap ns-team-gear__profile" id="${profileId}" tabindex="-1" aria-labelledby="${profileId}-title">
             <nav class="ns-team-gear__profile-nav" aria-label="Athlete profiles">
-              <a class="ns-team-gear__back" href="#gear-roster"><span aria-hidden="true">←</span> All athletes</a>
+              <a class="ns-team-gear__back" href="#gear-roster">${linkArrow('back')} All athletes</a>
               <ul role="list">
                 ${teammates.map((teammate) => `
                   <li><a href="#${escapeHtml(teammate.id)}"${teammate.id === id ? ' aria-current="page"' : ''}>${escapeHtml((teammate.settings.name || 'Teammate').split(' ')[0])}</a></li>`).join('')}
@@ -176,7 +182,7 @@ function renderTeamGear() {
                         <p class="ns-kicker">${escapeHtml([item.brand, item.category].filter(Boolean).join(' / '))}</p>
                         <h3>${escapeHtml(item.title)}</h3>
                         ${item.offer ? `<p class="ns-team-gear__offer">${escapeHtml(item.offer)}</p>` : ''}
-                        <span class="ns-team-gear__destination">${item.brand ? `Shop ${escapeHtml(item.brand)}` : 'View product'} <span aria-hidden="true">↗</span></span>
+                        <span class="ns-team-gear__destination">${item.brand ? `Shop ${escapeHtml(item.brand)}` : 'View product'} ${linkArrow('external')}</span>
                       </a>
                     </li>`).join('')}
                 </ul>` : '<p class="ns-empty">Gear links coming soon.</p>'}
@@ -188,7 +194,7 @@ function renderTeamGear() {
 
 function eventList() {
   return `
-    <ul class="ns-events" role="list">
+    <ul class="ns-events" role="list" data-ns-reveal="stagger">
       ${events.map((event) => `
         <li class="ns-event">
           <div class="ns-event__when"><span class="ns-kicker">${event.type}</span><span>${event.schedule}</span></div>
@@ -225,7 +231,7 @@ const pages = {
     description: 'Get to know New Standard Track Club through its training stories and race films.',
     content: `
       <section class="ns-preview-about ns-dark" aria-labelledby="about-title">
-        <div class="ns-wrap ns-preview-about__copy">
+        <div class="ns-wrap ns-preview-about__copy" data-ns-reveal>
           <p class="ns-kicker ns-kicker--line">About the club</p>
           <h1 class="ns-display ns-preview-title" id="about-title">Chasing something greater.</h1>
           <p class="ns-intro">New Standard Track Club brings you inside the work that goes into getting faster, from sessions on the track to cross-country race days.</p>
@@ -234,7 +240,7 @@ const pages = {
           <img src="media/new-standard-track-photo.jpg" width="2560" height="1440" alt="Three New Standard runners standing together at the track" fetchpriority="high">
         </div>
       </section>
-      <section class="ns-wrap ns-preview-section ns-preview-editorial" aria-labelledby="journal-title">
+      <section class="ns-wrap ns-preview-section ns-preview-editorial" aria-labelledby="journal-title" data-ns-reveal>
         <h2 class="ns-display" id="journal-title">The club on film.</h2>
         <div>
           <p>See how the runners train, race, and spend their time together between meets.</p>
@@ -247,7 +253,7 @@ const pages = {
     description: 'Explore group runs, track nights, and race meetups in the New Standard community concept.',
     content: `
       <section class="ns-wrap ns-preview-section" aria-labelledby="community-title">
-        <div class="ns-preview-community">
+        <div class="ns-preview-community" data-ns-reveal="stagger">
           <div>
             <p class="ns-kicker ns-kicker--line">Community</p>
             <h1 class="ns-display ns-preview-title" id="community-title">Run with us.</h1>
@@ -258,7 +264,7 @@ const pages = {
             <img src="media/new-standard-race-photo.jpg" width="1280" height="720" alt="New Standard runners racing in a cross-country pack" fetchpriority="high">
           </div>
         </div>
-        <div class="ns-preview-formats">
+        <div class="ns-preview-formats" data-ns-reveal="stagger">
           <article><h2 class="ns-display">Group runs</h2><p>Share the long miles, with a regroup along the route.</p></article>
           <article><h2 class="ns-display">Track nights</h2><p>Warm up together and find a pace group for intervals.</p></article>
           <article><h2 class="ns-display">Race meetups</h2><p>Find familiar faces for an easy shakeout before the start.</p></article>
@@ -270,7 +276,7 @@ const pages = {
     description: 'A sample calendar of group runs, track nights, and race meetups.',
     content: `
       <div class="ns-preview-event-banner ns-dark">
-        <div class="ns-wrap">
+        <div class="ns-wrap" data-ns-reveal>
           <p class="ns-kicker ns-kicker--line">Club calendar</p>
           <h1 class="ns-display ns-preview-title" id="events-title">Events.</h1>
         </div>
@@ -316,7 +322,7 @@ for (const product of products) {
             <div class="ns-preview-product__photo ns-preview-apparel" data-garment="${product.id}">${image(product, 'eager')}</div>
             ${product.id === 'running-shorts' ? credit : ''}
           </div>
-          <div class="ns-preview-product__details">
+          <div class="ns-preview-product__details" data-ns-reveal>
             <p class="ns-kicker">Concept apparel</p>
             <h1 class="ns-display ns-preview-title" id="product-title">${product.name}</h1>
             <p class="ns-preview-product__price">$${product.price}</p>
