@@ -12,9 +12,9 @@
           "settings": {
             "athlete": "isaac",
             "name": "Isaac Hedengren",
-            "context": "Racing in his blue Nike BYU singlet.",
+            "context": "Sponsored by Altra Running.",
             "image_asset": "ns-gear-isaac-hedengren.webp",
-            "image_alt": "Isaac Hedengren runs in a blue Nike BYU singlet and black gloves, wearing race number 14."
+            "image_alt": "Isaac Hedengren runs in a blue BYU singlet and black gloves, wearing race number 14."
           }
         },
         "carter": {
@@ -41,24 +41,24 @@
           "type": "gear_item",
           "settings": {
             "athlete": "isaac",
-            "category": "Track spikes",
+            "category": "Road racing shoes",
             "gear_group": "Shoes",
-            "brand": "Nike",
-            "title": "Dragonfly 2",
-            "image_asset": "ns-gear-dragonfly-2.webp",
-            "url": "https://www.nike.com/t/dragoy-2-track-field-distance-spikes-03rvtN/FD8413-100"
+            "brand": "Altra",
+            "title": "Vanish Carbon 3",
+            "image_asset": "ns-gear-altra-vanish-carbon-3.webp",
+            "url": "https://www.altrarunning.com/en-us/products/mens-vanish-carbon-3-al0a85sw"
           }
         },
         "isaacTee": {
           "type": "gear_item",
           "settings": {
             "athlete": "isaac",
-            "category": "Apparel",
-            "gear_group": "Apparel",
-            "brand": "Nike",
-            "title": "BYU Cougars T-Shirt",
-            "image_asset": "ns-gear-byu-tee.webp",
-            "url": "https://www.nike.com/t/byu-cougars-mens-nike-t-shirt-sCO5zgnD/M11332P393BGYU-RYL"
+            "category": "Daily running shoes",
+            "gear_group": "Shoes",
+            "brand": "Altra",
+            "title": "Torin 9",
+            "image_asset": "ns-gear-altra-torin-9.webp",
+            "url": "https://www.altrarunning.com/en-us/products/mens-torin-9-al0a85tn?variant=50902404661415"
           }
         },
         "carterClifton": {
