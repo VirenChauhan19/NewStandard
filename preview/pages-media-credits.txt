@@ -1,9 +1,9 @@
 Public storefront concept media
 
-Track photography is used under the Pexels license: https://www.pexels.com/license/
-- Hero: kf zhou — https://www.pexels.com/photo/people-on-a-running-track-19146676/
-- Club story: RUN 4 FFWPU — https://www.pexels.com/photo/athletes-running-on-running-track-5961848/
-- Film poster: KoolShooters — https://www.pexels.com/photo/close-up-of-a-running-track-8533486/
+New Standard channel media used by permission.
+- Logo, browser icons, and hero photo: New Standard channel branding and banner — https://www.youtube.com/@NewStandardTC
+- Club story race photo: New Standard’s cross-country video thumbnail, cropped — https://www.youtube.com/watch?v=st66JGFffHI
+- Film poster and player: New Standard’s “The Secret to Getting Faster” — https://www.youtube.com/watch?v=vgS6TkGaoMk
 
 Apparel is pictured for demonstration.
 - Singlet: GraphicBurger, recolored — https://graphicburger.com/tank-top-psd-mockup/
@@ -11,4 +11,3 @@ Apparel is pictured for demonstration.
 - Shorts: Clemens Pfeiffer, retouched — https://commons.wikimedia.org/wiki/File:Running-shorts-black.png — https://creativecommons.org/licenses/by/2.5/
 - Hoodie: MockupTree, recolored — https://mockuptree.com/free/front-hoodie-mockup/
 
-Film: embedded using the official New Standard YouTube player — https://www.youtube.com/watch?v=vgS6TkGaoMk
