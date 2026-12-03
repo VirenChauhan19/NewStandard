@@ -1,0 +1,54 @@
+{%- liquid
+  assign gear_page = section.settings.gear_page | default: pages['team-gear']
+  assign gear_url = gear_page.url
+-%}
+
+{% if gear_url != blank and section.blocks.size > 0 %}
+  <section class="ns-athlete-shop" aria-labelledby="AthleteShop-{{ section.id }}">
+    <div class="ns-wrap">
+      <h2 class="ns-display ns-athlete-shop__title" id="AthleteShop-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <ul class="ns-team-gear__roster-grid" role="list">
+        {% for block in section.blocks %}
+          {%- liquid
+            assign name = block.settings.athlete | capitalize
+            assign title = name | prepend: 'Shop '
+            assign href = gear_url | append: '#' | append: block.settings.athlete
+          -%}
+          <li {{ block.shopify_attributes }}>
+            {% render 'ns-athlete-card', href: href, title: title, image: block.settings.image, image_asset: block.settings.image_asset %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% elsif request.design_mode and gear_url == blank %}
+  <div class="ns-wrap"><p class="ns-empty">Select a Team Gear page to show athlete shopping links here.</p></div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "NS · Shop by athlete",
+  "enabled_on": {"templates": ["index"]},
+  "max_blocks": 3,
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Shop by athlete"},
+    {"type": "page", "id": "gear_page", "label": "Team Gear page"}
+  ],
+  "blocks": [
+    {
+      "type": "athlete",
+      "name": "Athlete",
+      "settings": [
+        {"type": "select", "id": "athlete", "label": "Athlete", "options": [
+          {"value": "tayvon", "label": "Tayvon"},
+          {"value": "carter", "label": "Carter"},
+          {"value": "isaac", "label": "Isaac"}
+        ]},
+        {"type": "image_picker", "id": "image", "label": "Athlete photo"},
+        {"type": "text", "id": "image_asset", "label": "Theme image filename"}
+      ]
+    }
+  ],
+  "presets": [{"name": "NS · Shop by athlete"}]
+}
+{% endschema %}

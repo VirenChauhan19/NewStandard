@@ -1,3 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const gearTemplate = JSON.parse(fs.readFileSync(path.join(__dirname, '../templates/page.team-gear.json'), 'utf8')
+  .replace(/^\s*\/\*[\s\S]*?\*\//, ''));
+const teamGear = gearTemplate.sections.gear;
+const teamGearBlocks = (teamGear.block_order || [])
+  .map((id) => ({ id, ...teamGear.blocks[id] }))
+  .filter((block) => !block.disabled);
+const teammates = teamGearBlocks.filter((block) => block.type === 'teammate');
+
 const products = [
   {
     id: 'race-singlet', name: 'Race Singlet', color: 'Charcoal', price: 68,
@@ -60,6 +71,121 @@ function cards(loading) {
     ${credit}`;
 }
 
+function escapeHtml(value = '') {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return value.replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+function athleteCard({ href, title, imageAsset, action }) {
+  const image = imageAsset
+    ? `<img src="assets/${escapeHtml(imageAsset)}" width="960" height="720" alt="" loading="${action ? 'eager' : 'lazy'}" decoding="async">`
+    : '';
+  return `
+    <li>
+      <a class="ns-team-gear__roster-card" href="${escapeHtml(href)}">
+        ${image}
+        <span class="ns-team-gear__roster-copy">
+          <span class="ns-display ns-team-gear__roster-name">${escapeHtml(title)}</span>
+          ${action
+            ? `<span class="ns-team-gear__roster-action">${escapeHtml(action)} <span aria-hidden="true">→</span></span>`
+            : '<span class="ns-athlete-shop__arrow" aria-hidden="true">→</span>'}
+        </span>
+      </a>
+    </li>`;
+}
+
+function renderHomeAthleteShop() {
+  const featured = ['tayvon', 'carter', 'isaac']
+    .map((athlete) => teammates.find((teammate) => teammate.settings.athlete === athlete))
+    .filter(Boolean);
+  if (!featured.length) return '';
+
+  return `
+    <section class="ns-athlete-shop" aria-labelledby="athlete-shop-title">
+      <div class="ns-wrap">
+        <h2 class="ns-display ns-athlete-shop__title" id="athlete-shop-title">Shop by athlete</h2>
+        <ul class="ns-team-gear__roster-grid" role="list">
+          ${featured.map(({ id, settings }) => athleteCard({
+            href: `team-gear.html#${id}`,
+            title: `Shop ${(settings.name || settings.athlete).split(' ')[0]}`,
+            imageAsset: settings.image_asset,
+          })).join('')}
+        </ul>
+      </div>
+    </section>`;
+}
+
+function renderTeamGear() {
+  const gearItems = teamGearBlocks.filter((block) => block.type === 'gear_item' && block.settings.title && block.settings.url);
+
+  return `
+    <div class="ns-team-gear">
+      <div class="ns-team-gear__roster" id="gear-roster" tabindex="-1">
+        <header class="ns-team-gear__hero ns-dark">
+          <div class="ns-wrap ns-team-gear__hero-inner">
+            <div class="ns-team-gear__hero-copy">
+              <h1 class="ns-display ns-section-title">${escapeHtml(teamGear.settings.heading || 'Team Gear')}</h1>
+              ${teamGear.settings.intro ? `<p class="ns-intro">${escapeHtml(teamGear.settings.intro)}</p>` : ''}
+            </div>
+          </div>
+        </header>
+        ${teammates.length ? `
+          <nav class="ns-wrap ns-team-gear__roster-nav" aria-label="Athlete roster">
+            <ul class="ns-team-gear__roster-grid" role="list">
+              ${teammates.map(({ id, settings }) => athleteCard({
+                href: `#${id}`,
+                title: settings.name || 'Teammate',
+                imageAsset: settings.image_asset,
+                action: 'Explore gear',
+              })).join('')}
+            </ul>
+          </nav>` : ''}
+      </div>
+      ${teammates.map(({ id, settings }) => {
+        const profileId = escapeHtml(id);
+        const items = gearItems.filter((item) => item.settings.athlete === settings.athlete || item.settings.athlete === 'all');
+        return `
+          <section class="ns-wrap ns-team-gear__profile" id="${profileId}" tabindex="-1" aria-labelledby="${profileId}-title">
+            <nav class="ns-team-gear__profile-nav" aria-label="Athlete profiles">
+              <a class="ns-team-gear__back" href="#gear-roster"><span aria-hidden="true">←</span> All athletes</a>
+              <ul role="list">
+                ${teammates.map((teammate) => `
+                  <li><a href="#${escapeHtml(teammate.id)}"${teammate.id === id ? ' aria-current="page"' : ''}>${escapeHtml((teammate.settings.name || 'Teammate').split(' ')[0])}</a></li>`).join('')}
+              </ul>
+            </nav>
+            <header class="ns-team-gear__profile-header">
+              <figure class="ns-team-gear__portrait">
+                ${settings.image_asset ? `<img src="assets/${escapeHtml(settings.image_asset)}" width="960" height="720" alt="${escapeHtml(settings.image_alt)}" decoding="async">` : ''}
+              </figure>
+              <div class="ns-team-gear__athlete">
+                <h1 class="ns-display" id="${profileId}-title">${escapeHtml(settings.name || 'Teammate')}</h1>
+                ${settings.context ? `<p>${escapeHtml(settings.context)}</p>` : ''}
+              </div>
+            </header>
+            <section class="ns-team-gear__products" data-ns-gear-shelf aria-labelledby="${profileId}-gear-title">
+              <div class="ns-team-gear__products-heading">
+                <h2 class="ns-display" id="${profileId}-gear-title">Related Gear</h2>
+                <div class="ns-team-gear__filters" role="group" aria-label="Filter gear by category" data-ns-gear-filters hidden></div>
+              </div>
+              ${items.length ? `
+                <ul class="ns-team-gear__items" role="list">
+                  ${items.map(({ settings: item }) => `
+                    <li data-ns-gear-category="${escapeHtml(item.gear_group || item.category)}">
+                      <a class="ns-team-gear__item" href="${escapeHtml(item.url)}">
+                        ${item.image_asset ? `<img src="assets/${escapeHtml(item.image_asset)}" width="480" height="480" alt="" loading="lazy" decoding="async">` : ''}
+                        <p class="ns-kicker">${escapeHtml([item.brand, item.category].filter(Boolean).join(' / '))}</p>
+                        <h3>${escapeHtml(item.title)}</h3>
+                        ${item.offer ? `<p class="ns-team-gear__offer">${escapeHtml(item.offer)}</p>` : ''}
+                        <span class="ns-team-gear__destination">${item.brand ? `Shop ${escapeHtml(item.brand)}` : 'View product'} <span aria-hidden="true">↗</span></span>
+                      </a>
+                    </li>`).join('')}
+                </ul>` : '<p class="ns-empty">Gear links coming soon.</p>'}
+            </section>
+          </section>`;
+      }).join('')}
+    </div>`;
+}
+
 function eventList() {
   return `
     <ul class="ns-events" role="list">
@@ -88,6 +214,11 @@ const pages = {
         </div>
         ${cards('eager')}
       </section>`,
+  },
+  'team-gear': {
+    title: 'Team Gear',
+    description: 'Explore shoes and apparel for Isaac Hedengren, Carter Cutting, and Tayvon Kitchen, with links to the brands.',
+    content: renderTeamGear(),
   },
   about: {
     title: 'About',
@@ -220,6 +351,7 @@ function renderPages(home) {
   const layout = home.replace('<!-- PREVIEW_CATALOG_DATA -->', () =>
     `<script id="preview-catalog" type="application/json">${catalog.replaceAll('<', '\\u003c')}</script>`);
   const output = new Map([['index.html', layout
+    .replace('<!-- PREVIEW_ATHLETE_SHOP -->', () => renderHomeAthleteShop())
     .replace('<!-- PREVIEW_CATALOG -->', () => cards('lazy'))
     .replace('<!-- PREVIEW_EVENTS -->', () => eventList())]]);
   for (const [slug, page] of Object.entries(pages)) {

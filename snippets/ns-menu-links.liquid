@@ -11,6 +11,7 @@
   if events == blank
     assign events = routes.root_url | append: '#events'
   endif
+  assign team_gear = pages['team-gear'].url
 -%}
 <ul class="ns-menu" role="list">
   {% if menu.links.size > 0 %}
@@ -38,6 +39,9 @@
     {% endfor %}
   {% else %}
     <li><a href="{{ routes.all_products_collection_url }}">Shop</a></li>
+    {% if team_gear != blank %}
+      <li><a href="{{ team_gear }}"{% if request.page_type == 'page' and page.handle == 'team-gear' %} aria-current="page"{% endif %}>Team Gear</a></li>
+    {% endif %}
     <li><a href="{{ about }}">About</a></li>
     <li><a href="{{ community }}">Community</a></li>
     <li><a href="{{ events }}">Events</a></li>

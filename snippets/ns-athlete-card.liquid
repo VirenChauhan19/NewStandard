@@ -1,0 +1,13 @@
+<a class="ns-team-gear__roster-card" href="{{ href | escape }}">
+  <span aria-hidden="true">
+    {% render 'ns-image', image: image, fallback: image_asset, width: 960, height: 720, loading: loading, sizes: '(min-width: 750px) 30vw, 92vw' %}
+  </span>
+  <span class="ns-team-gear__roster-copy">
+    <span class="ns-display ns-team-gear__roster-name">{{ title | escape }}</span>
+    {% if action != blank %}
+      <span class="ns-team-gear__roster-action">{{ action | escape }} <span aria-hidden="true">→</span></span>
+    {% else %}
+      <span class="ns-athlete-shop__arrow" aria-hidden="true">→</span>
+    {% endif %}
+  </span>
+</a>

@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "gear": {
+      "type": "ns-team-gear",
+      "settings": {
+        "heading": "Team Gear.",
+        "intro": "Pick an athlete to see their race kit and shop related gear."
+      },
+      "blocks": {
+        "isaac": {
+          "type": "teammate",
+          "settings": {
+            "athlete": "isaac",
+            "name": "Isaac Hedengren",
+            "context": "Racing in his blue Nike BYU singlet.",
+            "image_asset": "ns-gear-isaac-hedengren.webp",
+            "image_alt": "Isaac Hedengren runs in a blue Nike BYU singlet and black gloves, wearing race number 14."
+          }
+        },
+        "carter": {
+          "type": "teammate",
+          "settings": {
+            "athlete": "carter",
+            "name": "Carter Cutting",
+            "context": "2026 NCAA indoor mile champion.",
+            "image_asset": "ns-gear-carter-mile.webp",
+            "image_alt": "Carter Cutting celebrates as he finishes the mile in his black BYU kit at the NCAA Indoor Championships."
+          }
+        },
+        "tayvon": {
+          "type": "teammate",
+          "settings": {
+            "athlete": "tayvon",
+            "name": "Tayvon Kitchen",
+            "context": "BYU distance runner. Raced for New Balance at the 2025 Sunset Tour.",
+            "image_asset": "ns-gear-tayvon.webp",
+            "image_alt": "Tayvon Kitchen races across grass in his blue Nike BYU kit and white racing shoes."
+          }
+        },
+        "isaacSpikes": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "isaac",
+            "category": "Track spikes",
+            "gear_group": "Shoes",
+            "brand": "Nike",
+            "title": "Dragonfly 2",
+            "image_asset": "ns-gear-dragonfly-2.webp",
+            "url": "https://www.nike.com/t/dragoy-2-track-field-distance-spikes-03rvtN/FD8413-100"
+          }
+        },
+        "isaacTee": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "isaac",
+            "category": "Apparel",
+            "gear_group": "Apparel",
+            "brand": "Nike",
+            "title": "BYU Cougars T-Shirt",
+            "image_asset": "ns-gear-byu-tee.webp",
+            "url": "https://www.nike.com/t/byu-cougars-mens-nike-t-shirt-sCO5zgnD/M11332P393BGYU-RYL"
+          }
+        },
+        "carterClifton": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "carter",
+            "category": "Road running shoes",
+            "gear_group": "Shoes",
+            "brand": "HOKA",
+            "title": "Clifton 11",
+            "image_asset": "ns-gear-clifton-11.webp",
+            "url": "https://stores.hoka.com/product/2477727/hoka-mens-clifton-11?store=13732"
+          }
+        },
+        "carterSinglet": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "carter",
+            "category": "Apparel",
+            "gear_group": "Apparel",
+            "brand": "HOKA",
+            "title": "Race Day Singlet",
+            "image_asset": "ns-gear-race-day-singlet.webp",
+            "url": "https://stores.hoka.com/product/2169218/hoka-mens-race-day-singlet?location=Boston+MA"
+          }
+        },
+        "tayvonShoes": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "tayvon",
+            "category": "Road running shoes",
+            "gear_group": "Shoes",
+            "brand": "New Balance",
+            "title": "FuelCell Rebel v5",
+            "image_asset": "ns-gear-nb-rebel-v5-neo-flame.webp",
+            "url": "https://www.newbalance.com/pd/fuelcell-rebel-v5/MFCXV5-50690.html"
+          }
+        },
+        "tayvonShorts": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "tayvon",
+            "category": "Apparel",
+            "gear_group": "Apparel",
+            "brand": "New Balance",
+            "title": "RC Short 5″",
+            "image_asset": "ns-gear-nb-rc-short.webp",
+            "url": "https://www.newbalance.com/pd/rc-short-5/MS41286.html"
+          }
+        },
+        "teamBicarb": {
+          "type": "gear_item",
+          "settings": {
+            "athlete": "all",
+            "category": "Nutrition",
+            "gear_group": "Nutrition",
+            "brand": "Bicarb",
+            "title": "Bicarb 3.0",
+            "image_asset": "ns-gear-bicarb.webp",
+            "offer": "NEWSTANDARD10 for 10% off at @bicarb.shop",
+            "url": "https://www.bicarb.shop/product"
+          }
+        }
+      },
+      "block_order": ["isaac", "carter", "tayvon", "isaacSpikes", "isaacTee", "carterClifton", "carterSinglet", "tayvonShoes", "tayvonShorts", "teamBicarb"]
+    }
+  },
+  "order": ["gear"]
+}

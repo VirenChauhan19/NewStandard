@@ -197,6 +197,99 @@ body:has(#MainContent > .shopify-section:first-child > .ns-hero) .ns-header--ove
 .ns-product__info :is(span, .price) { font-size: 1.2rem; letter-spacing: 0; }
 .ns-product__status { margin: .4rem 0 0; font-size: 1.05rem; color: var(--ns-muted); }
 .ns-product__badge { position: absolute; left: 1.2rem; bottom: 1.2rem; padding: .6rem .95rem; background: var(--ns-ink); color: var(--ns-paper); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+.ns-team-gear { background: var(--ns-paper); color: var(--ns-ink); }
+.ns-team-gear__profile { display: none; }
+.ns-team-gear__profile:target, .ns-team-gear__profile:has(> .ns-team-gear__profile-nav:target), [data-ns-gear-editor] .ns-team-gear__profile { display: block; }
+.ns-team-gear:not([data-ns-gear-editor]):has(.ns-team-gear__profile:target, .ns-team-gear__profile-nav:target) > .ns-team-gear__roster { display: none; }
+.ns-team-gear__hero-inner:has(.ns-team-gear__hero-photo) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 4vw, 6rem);
+}
+.ns-team-gear__hero-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem 3rem;
+  align-self: center;
+  padding-block: clamp(3.4rem, 5vw, 7.2rem);
+}
+.ns-team-gear__hero-copy .ns-intro { max-width: 38ch; margin: 0; }
+.ns-team-gear__hero-photo { position: relative; min-height: 32rem; }
+.ns-team-gear__hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ns-team-gear__roster-nav { padding-block: clamp(2rem, 3vw, 4.4rem) clamp(4rem, 7vw, 9rem); }
+.ns-team-gear__roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2vw, 2.8rem); margin: 0; padding: 0; list-style: none; }
+.ns-team-gear__roster-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  width: 100%;
+  min-height: clamp(28rem, 34vw, 49rem);
+  padding: clamp(1.8rem, 2.4vw, 3.6rem);
+  background: var(--ns-ink);
+  color: #fff;
+  text-decoration: none;
+}
+.ns-team-gear__roster-card::after, .ns-team-gear__roster-card img { position: absolute; inset: 0; }
+.ns-team-gear__roster-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.ns-team-gear__roster-card::after { content: ''; background: linear-gradient(0deg, rgb(0 0 0 / .86), rgb(0 0 0 / .36) 36%, transparent 68%); }
+.ns-team-gear__roster-card:focus-visible { outline-color: var(--ns-ink); }
+.ns-team-gear__roster-copy { position: relative; z-index: 1; display: grid; gap: 1.15rem; width: 100%; }
+.ns-team-gear__roster-name { font-size: clamp(3.5rem, 3.65vw, 6rem); line-height: .87; overflow-wrap: anywhere; }
+.ns-team-gear__roster-action { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-top: 1px solid rgb(255 255 255 / .55); padding-top: .8rem; font-weight: 600; font-size: 1.2rem; }
+.ns-team-gear__roster-action span { font-size: 1.9rem; line-height: 1; }
+.ns-team-gear__roster-card:hover .ns-team-gear__roster-action { text-decoration: underline; text-underline-offset: .25em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ns-team-gear__roster-card:hover img { transform: scale(1.045); }
+}
+.ns-athlete-shop { padding-block: clamp(4rem, 6vw, 8rem); background: var(--ns-paper); color: var(--ns-ink); border-bottom: 1px solid var(--ns-line); }
+.ns-athlete-shop__title { margin-bottom: clamp(2rem, 3vw, 4rem); font-size: clamp(4rem, 5.5vw, 8rem); line-height: .9; }
+.ns-athlete-shop .ns-team-gear__roster-card { min-height: clamp(20rem, 27vw, 38rem); }
+.ns-athlete-shop .ns-team-gear__roster-copy { display: flex; justify-content: space-between; align-items: center; }
+.ns-athlete-shop__arrow { font-size: 2.5rem; line-height: 1; }
+
+.ns-team-gear__profile { padding-bottom: clamp(4rem, 7vw, 9rem); }
+.ns-team-gear__profile-nav { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: .65rem; }
+.ns-team-gear__profile-nav ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2vw, 2.7rem); margin: 0; padding: 0; list-style: none; }
+.ns-team-gear__profile-nav a { display: inline-flex; align-items: center; gap: .65rem; min-height: 4.4rem; color: var(--ns-muted); font-size: 1.3rem; text-decoration: none; }
+.ns-team-gear__profile-nav a:is(:hover, [aria-current='page']) { color: var(--ns-ink); text-decoration: underline; text-underline-offset: .35rem; }
+.ns-team-gear__back { font-weight: 600; }
+.ns-team-gear__profile-header { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--ns-ink); color: var(--ns-paper); }
+.ns-team-gear__portrait { margin: 0; }
+.ns-team-gear__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ns-stone); }
+.ns-team-gear__athlete { align-self: center; padding: clamp(2.2rem, 5vw, 7rem); }
+.ns-team-gear__athlete h1 { color: inherit; font-size: clamp(4.4rem, 7vw, 11rem); line-height: .84; overflow-wrap: anywhere; }
+.ns-team-gear__athlete p { margin: 1.2rem 0 0; color: #d4d0c5; }
+
+.ns-team-gear__products { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.65fr); gap: clamp(2.2rem, 4vw, 5rem); padding-top: clamp(3.2rem, 5vw, 6.6rem); }
+.ns-team-gear__products-heading h2 { font-size: clamp(3.7rem, 4.1vw, 6.5rem); line-height: .88; }
+.ns-team-gear__filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.7rem; }
+.ns-team-gear__filters button { min-height: 4.4rem; padding: .55rem 1rem; border: 1px solid var(--ns-line); background: transparent; color: inherit; font: 600 1.15rem/1.3 var(--ns-body); cursor: pointer; }
+.ns-team-gear__filters button:is(:hover, [aria-pressed='true']) { border-color: var(--ns-ink); background: var(--ns-ink); color: var(--ns-paper); }
+.ns-team-gear__filters button:focus-visible { outline-color: var(--ns-ink); }
+.ns-team-gear__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2vw, 2.6rem); list-style: none; padding: 0; margin: 0; }
+@media (min-width: 990px) {
+  .ns-team-gear__items:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ns-team-gear__item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-bottom: 1px solid var(--ns-line);
+  padding-bottom: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.ns-team-gear__item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #f6f6f6; margin-bottom: 1rem; }
+.ns-team-gear__item .ns-kicker { margin-bottom: .45rem; color: var(--ns-muted); letter-spacing: .08em; }
+.ns-team-gear__item h3 { margin: 0 0 .75rem; font-size: clamp(2.2rem, 2.3vw, 3.6rem); line-height: 1; overflow-wrap: anywhere; }
+.ns-team-gear__offer { align-self: flex-start; margin: 0 0 1rem; padding: .5rem .8rem; background: var(--ns-stone); font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.ns-team-gear__destination { margin-top: auto; font-weight: 600; font-size: 1.2rem; }
+.ns-team-gear__item:hover .ns-team-gear__destination { text-decoration: underline; text-underline-offset: .25em; }
+
 .ns-story { display: grid; grid-template-columns: 1.13fr 1fr; align-items: stretch; }
 .ns-story__media { position: relative; min-height: 54rem; background: #33322e; }
 .ns-story__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -311,6 +404,11 @@ body:has(#MainContent > .shopify-section:first-child > .ns-hero) .ns-header--ove
   .ns-story__content { padding-block: 5.5rem 6rem; }
   .ns-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ns-theme .ns-product__info h3 { font-size: 1.25rem; }
+  .ns-team-gear__hero-inner:has(.ns-team-gear__hero-photo) { grid-template-columns: minmax(0, 1fr); }
+  .ns-team-gear__hero-inner:has(.ns-team-gear__hero-photo) { gap: 0; }
+  .ns-team-gear__hero-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .ns-team-gear__roster-grid, .ns-team-gear__profile-header, .ns-team-gear__products { grid-template-columns: minmax(0, 1fr); }
+  .ns-team-gear__roster-card { min-height: 22rem; aspect-ratio: 8 / 5; }
   .ns-event { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
   .ns-event__when { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; }
   .ns-event__extra { justify-self: start; }

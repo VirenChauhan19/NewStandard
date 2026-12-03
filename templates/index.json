@@ -4,6 +4,16 @@
       "type": "ns-hero",
       "settings": {}
     },
+    "athleteShop": {
+      "type": "ns-athlete-shop",
+      "settings": {"heading": "Shop by athlete"},
+      "blocks": {
+        "tayvon": {"type": "athlete", "settings": {"athlete": "tayvon", "image_asset": "ns-gear-tayvon.webp"}},
+        "carter": {"type": "athlete", "settings": {"athlete": "carter", "image_asset": "ns-gear-carter-mile.webp"}},
+        "isaac": {"type": "athlete", "settings": {"athlete": "isaac", "image_asset": "ns-gear-isaac-hedengren.webp"}}
+      },
+      "block_order": ["tayvon", "carter", "isaac"]
+    },
     "drop": {
       "type": "ns-drop",
       "settings": {
@@ -130,6 +140,7 @@
   },
   "order": [
     "hero",
+    "athleteShop",
     "drop",
     "countdown",
     "story",

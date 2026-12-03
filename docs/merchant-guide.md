@@ -12,11 +12,14 @@
 | About | `about` | `about` |
 | Community | `community` | `community` |
 | Events | `events` | `events` |
+| Team Gear | `team-gear` | `team-gear` |
 | Contact | `contact` | `contact` |
 
 Create these under **Online Store → Pages**. Edit the page intro in **NS · Page introduction** and enter longer copy in the page body. Shopify Admin may only offer templates from the live theme on the page edit screen. To see an unpublished template before launch, open it in that theme’s editor and choose the page as its preview resource. Assign the live template after it becomes available. [Shopify page templates](https://help.shopify.com/en/manual/online-store/themes/theme-structure/templates)
 
 ## Edit the storefront
+
+On the **Team Gear** page, open **NS · Team gear** in the theme editor. Each **Teammate** block supplies the photo for a roster card and its athlete profile. Add products with **Gear link** blocks, and give related items the same **Filter label** (for example, Shoes or Apparel). When changing a product, update its image and brand link together. The starting links are for related gear. The default header adds the page link when it is published. If you use a custom header menu, add **Team Gear** under **Content → Menus**.
 
 | Edit | Where to go |
 | --- | --- |
@@ -25,6 +28,7 @@ Create these under **Online Store → Pages**. Edit the page intro in **NS · Pa
 | Hero and story | Open **NS · Campaign hero** or **NS · Brand story**. Add a brand photo and alt text, edit the title and copy, and set button URLs. When hiding a section linked by a button, change that button’s destination. |
 | Hero video | Upload a short video in the hero section and choose a poster image. The poster remains for reduced motion and whenever the video cannot play. Adjust the overlay and mobile focus while previewing. |
 | Section order | In **Home page**, drag sections into order or use the eye icon to hide them. Put the campaign hero first for a transparent header. |
+| Athlete shopping cards | Open **NS · Shop by athlete** on the homepage. The cards link to the published `team-gear` page by default. Select that page in the section settings if you use a different handle. |
 | Social links | Set Instagram and YouTube under **Theme settings → Social media**. Set Strava under **New Standard identity**. The events section can override the Strava URL. |
 | Footer and policies | Choose menus in the footer link blocks and set the Contact link. Edit legal links in the footer’s legal menu or fill in **Settings → Policies** so Shopify’s native policy links appear. |
 | Films | In **NS · Film and media**, add a film block, select a thumbnail and paste a public YouTube URL with embedding enabled. The player loads after the visitor clicks **Load film**. It waits for a second click to play. Caption the video in YouTube. |

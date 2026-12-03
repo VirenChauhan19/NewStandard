@@ -127,6 +127,30 @@
     }
   }
 
+  function setupGearFilters(shelf) {
+    const filters = shelf.querySelector('[data-ns-gear-filters]');
+    if (!filters?.hidden) return;
+
+    const items = [...shelf.querySelectorAll('[data-ns-gear-category]')];
+    const categories = [...new Set(items.map((item) => item.dataset.nsGearCategory.trim()).filter(Boolean))];
+    if (categories.length < 2) return;
+
+    const buttons = ['', ...categories].map((category) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = category || 'All gear';
+      button.setAttribute('aria-pressed', String(!category));
+      button.addEventListener('click', () => {
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        for (const item of items) item.hidden = Boolean(category && item.dataset.nsGearCategory.trim() !== category);
+      });
+      return button;
+    });
+
+    filters.append(...buttons);
+    filters.hidden = false;
+  }
+
   function mount(root) {
     syncHeader();
     for (const section of root.querySelectorAll('[data-ns-countdown]')) {
@@ -148,6 +172,7 @@
     }
     for (const time of root.querySelectorAll('[data-ns-event-time]')) localizeEventTime(time);
     for (const template of root.querySelectorAll('[data-ns-background-video]')) setupBackground(template);
+    for (const shelf of root.querySelectorAll('[data-ns-gear-shelf]')) setupGearFilters(shelf);
   }
 
   document.addEventListener('click', (event) => {

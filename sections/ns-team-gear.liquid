@@ -1,0 +1,161 @@
+{%- liquid
+  assign teammates = section.blocks | where: 'type', 'teammate'
+  assign gear_items = section.blocks | where: 'type', 'gear_item'
+  assign profile_anchors = ''
+-%}
+
+<div class="ns-team-gear"{% if request.design_mode %} data-ns-gear-editor{% endif %}>
+  <div class="ns-team-gear__roster" id="gear-roster" tabindex="-1">
+    <header class="ns-team-gear__hero ns-dark">
+      <div class="ns-wrap ns-team-gear__hero-inner">
+        <div class="ns-team-gear__hero-copy">
+          <h1 class="ns-display ns-section-title">{{ section.settings.heading | default: page.title | escape }}</h1>
+          {% if section.settings.intro != blank %}<p class="ns-intro">{{ section.settings.intro | escape }}</p>{% endif %}
+        </div>
+        {% if section.settings.image != blank %}
+          <div class="ns-team-gear__hero-photo">
+            {% render 'ns-image', image: section.settings.image, loading: 'eager', sizes: '(min-width: 750px) 50vw, 92vw' %}
+          </div>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if teammates.size > 0 %}
+      <nav class="ns-wrap ns-team-gear__roster-nav" aria-label="Athlete roster">
+        <ul class="ns-team-gear__roster-grid" role="list">
+          {% for teammate in teammates %}
+            {%- liquid
+              assign href = '#Gear-' | append: section.id | append: '-' | append: teammate.id
+              assign name = teammate.settings.name | default: 'Teammate'
+            -%}
+            <li>
+              {% render 'ns-athlete-card', href: href, title: name, image: teammate.settings.image, image_asset: teammate.settings.image_asset, action: 'Explore gear', loading: 'eager' %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+
+  {% for teammate in teammates %}
+    {%- liquid
+      assign profile_id = 'Gear-' | append: section.id | append: '-' | append: teammate.id
+      assign athlete = teammate.settings.athlete
+      assign anchor_marker = athlete | prepend: '|' | append: '|'
+      assign anchor = ''
+      if athlete != blank
+        unless profile_anchors contains anchor_marker
+          assign anchor = athlete
+          assign profile_anchors = profile_anchors | append: anchor_marker
+        endunless
+      endif
+    -%}
+    <section class="ns-wrap ns-team-gear__profile" id="{{ profile_id }}" tabindex="-1" aria-labelledby="{{ profile_id }}-title" {{ teammate.shopify_attributes }}>
+      <nav class="ns-team-gear__profile-nav" aria-label="Athlete profiles"{% if anchor != blank %} id="{{ anchor }}" tabindex="-1"{% endif %}>
+        <a class="ns-team-gear__back" href="#gear-roster"><span aria-hidden="true">←</span> All athletes</a>
+        <ul role="list">
+          {% for member in teammates %}
+            <li>
+              <a href="#Gear-{{ section.id }}-{{ member.id }}"{% if member.id == teammate.id %} aria-current="page"{% endif %}>
+                {{ member.settings.name | default: 'Teammate' | split: ' ' | first | escape }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <header class="ns-team-gear__profile-header">
+        <figure class="ns-team-gear__portrait">
+          {% render 'ns-image', image: teammate.settings.image, fallback: teammate.settings.image_asset, alt: teammate.settings.image_alt, width: 960, height: 720, sizes: '(min-width: 750px) 48vw, 92vw' %}
+        </figure>
+        <div class="ns-team-gear__athlete">
+          <h1 class="ns-display" id="{{ profile_id }}-title">{{ teammate.settings.name | default: 'Teammate' | escape }}</h1>
+          {% if teammate.settings.context != blank %}<p>{{ teammate.settings.context | escape }}</p>{% endif %}
+        </div>
+      </header>
+
+      <section class="ns-team-gear__products" data-ns-gear-shelf aria-labelledby="{{ profile_id }}-gear-title">
+        <div class="ns-team-gear__products-heading">
+          <h2 class="ns-display" id="{{ profile_id }}-gear-title">Related Gear</h2>
+          <div class="ns-team-gear__filters" role="group" aria-label="Filter gear by category" data-ns-gear-filters hidden></div>
+        </div>
+        {%- capture items -%}
+          {%- for item in gear_items -%}
+            {%- if item.settings.title == blank or item.settings.url == blank -%}{%- continue -%}{%- endif -%}
+            {%- if item.settings.athlete == teammate.settings.athlete or item.settings.athlete == 'all' -%}
+              <li data-ns-gear-category="{{ item.settings.gear_group | default: item.settings.category | escape }}"{% if item.settings.athlete != 'all' or forloop.parentloop.first %} {{ item.shopify_attributes }}{% endif %}>
+                <a class="ns-team-gear__item" href="{{ item.settings.url | escape }}">
+                  {% render 'ns-image', image: item.settings.image, fallback: item.settings.image_asset, width: 480, height: 480, sizes: '(min-width: 750px) 33vw, 45vw' %}
+                  <p class="ns-kicker">
+                    {{ item.settings.brand | escape }}{% if item.settings.brand != blank and item.settings.category != blank %} / {% endif %}{{ item.settings.category | escape }}
+                  </p>
+                  <h3>{{ item.settings.title | escape }}</h3>
+                  {% if item.settings.offer != blank %}<p class="ns-team-gear__offer">{{ item.settings.offer | escape }}</p>{% endif %}
+                  <span class="ns-team-gear__destination">
+                    {% if item.settings.brand != blank %}Shop {{ item.settings.brand | escape }}{% else %}View product{% endif %} <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {% if items != blank %}
+          <ul class="ns-team-gear__items" role="list">{{ items }}</ul>
+        {% else %}
+          <p class="ns-empty">Gear links coming soon.</p>
+        {% endif %}
+      </section>
+    </section>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "NS · Team gear",
+  "limit": 1,
+  "enabled_on": {"templates": ["page"]},
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading override"},
+    {"type": "text", "id": "intro", "label": "Introduction"},
+    {"type": "image_picker", "id": "image", "label": "Team photo"}
+  ],
+  "blocks": [
+    {
+      "type": "teammate",
+      "name": "Teammate",
+      "settings": [
+        {"type": "select", "id": "athlete", "label": "Teammate", "options": [
+          {"value": "isaac", "label": "Isaac"},
+          {"value": "carter", "label": "Carter"},
+          {"value": "tayvon", "label": "Tayvon"}
+        ]},
+        {"type": "text", "id": "name", "label": "Full name", "default": "Teammate"},
+        {"type": "text", "id": "context", "label": "Gear notes"},
+        {"type": "image_picker", "id": "image", "label": "Athlete photo"},
+        {"type": "text", "id": "image_asset", "label": "Theme image filename"},
+        {"type": "text", "id": "image_alt", "label": "Image description"}
+      ]
+    },
+    {
+      "type": "gear_item",
+      "name": "Gear link",
+      "settings": [
+        {"type": "select", "id": "athlete", "label": "Teammate", "options": [
+          {"value": "isaac", "label": "Isaac"},
+          {"value": "carter", "label": "Carter"},
+          {"value": "tayvon", "label": "Tayvon"},
+          {"value": "all", "label": "All athletes"}
+        ]},
+        {"type": "text", "id": "title", "label": "Product name"},
+        {"type": "text", "id": "category", "label": "Product category"},
+        {"type": "text", "id": "gear_group", "label": "Filter label", "info": "Use a shared label such as Shoes or Apparel to group products."},
+        {"type": "text", "id": "brand", "label": "Brand name"},
+        {"type": "text", "id": "offer", "label": "Discount message"},
+        {"type": "image_picker", "id": "image", "label": "Product photo"},
+        {"type": "text", "id": "image_asset", "label": "Theme image filename"},
+        {"type": "url", "id": "url", "label": "Product link on the brand’s website"}
+      ]
+    }
+  ]
+}
+{% endschema %}
