@@ -1,0 +1,30 @@
+{%- assign image_sizes = '(min-width: 1200px) 24vw, (min-width: 750px) 31vw, 47vw' -%}
+<article class="ns-product" {% if block != blank %}{{ block.shopify_attributes }}{% endif %}>
+  {%- if product != blank -%}
+    <a class="ns-product__link" href="{{ product.url }}">
+      <div class="ns-product__media">
+        {% if product.featured_media != blank %}
+          {% render 'ns-image', image: product.featured_media.preview_image, alt: product.featured_media.alt, sizes: image_sizes %}
+          {% if secondary and product.images[1] != blank %}
+            {% render 'ns-image', image: product.images[1], class: 'ns-product__alternate', sizes: image_sizes %}
+          {% endif %}
+        {% else %}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'ns-placeholder' }}
+        {% endif %}
+        {% unless product.available %}<span class="ns-product__badge">{{ 'products.product.sold_out' | t }}</span>{% endunless %}
+      </div>
+      <div class="ns-product__info">
+        <h3>{{ product.title | escape }}</h3>
+        {% render 'price', product: product, show_compare_at_price: true %}
+      </div>
+      <p class="ns-product__status">{% if product.available %}{{ 'products.product.inventory_in_stock' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</p>
+    </a>
+  {%- elsif block != blank -%}
+    <div class="ns-product__media">
+      {% assign fallback = block.settings.asset | prepend: 'ns-sample-' | append: '.webp' %}
+      {% render 'ns-image', image: block.settings.image, fallback: fallback, width: 512, height: 512, sizes: image_sizes %}
+    </div>
+    <div class="ns-product__info"><h3>{{ block.settings.title | escape }}</h3><span>{{ block.settings.price | escape }}</span></div>
+    <p class="ns-product__status">Collection preview</p>
+  {%- endif -%}
+</article>

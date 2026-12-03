@@ -1,0 +1,12 @@
+{%- assign input_id = 'Email-' | append: id -%}
+{%- assign form_id = 'Join-' | append: id -%}
+{% form 'customer', id: form_id, class: 'ns-signup' %}
+  <input type="hidden" name="contact[tags]" value="newsletter{% if tag != blank %},{{ tag | escape }}{% endif %}">
+  <label class="visually-hidden" for="{{ input_id }}">{{ 'newsletter.label' | t }}</label>
+  <div class="ns-signup__row">
+    <input id="{{ input_id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" autocorrect="off" autocapitalize="off" required placeholder="{{ 'newsletter.label' | t | escape }}" {% if form.errors %}aria-invalid="true" aria-describedby="{{ input_id }}-error"{% endif %}>
+    <button type="submit" class="ns-button">{{ button | default: 'Sign up' | escape }} <span aria-hidden="true">↗</span></button>
+  </div>
+  {% if form.errors %}<div id="{{ input_id }}-error" class="ns-signup__status" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+  {% if form.posted_successfully? %}<p class="ns-signup__status" role="status">{{ 'newsletter.success' | t }}</p>{% endif %}
+{% endform %}

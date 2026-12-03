@@ -1,0 +1,45 @@
+{%- liquid
+  assign about = pages.about.url
+  if pages.about.url == blank
+    assign about = routes.root_url | append: '#story'
+  endif
+  assign community = pages.community.url
+  if community == blank
+    assign community = routes.root_url | append: '#community'
+  endif
+  assign events = pages.events.url
+  if events == blank
+    assign events = routes.root_url | append: '#events'
+  endif
+-%}
+<ul class="ns-menu" role="list">
+  {% if menu.links.size > 0 %}
+    {% for link in menu.links %}
+      <li>
+        {% if link.links != blank %}
+          <details class="ns-menu__details" data-ns-menu-details>
+            <summary>{{ link.title | escape }} <span aria-hidden="true">+</span></summary>
+            <ul class="ns-submenu" role="list">
+              {% if link.url != '#' %}<li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>{% endif %}
+              {% for child in link.links %}
+                <li>
+                  {% if child.url != '#' %}<a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>{% else %}<span>{{ child.title | escape }}</span>{% endif %}
+                  {% if child.links != blank %}
+                    <ul role="list">{% for grandchild in child.links %}<li><a href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>{% endfor %}</ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% else %}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  {% else %}
+    <li><a href="{{ routes.all_products_collection_url }}">Shop</a></li>
+    <li><a href="{{ about }}">About</a></li>
+    <li><a href="{{ community }}">Community</a></li>
+    <li><a href="{{ events }}">Events</a></li>
+  {% endif %}
+</ul>

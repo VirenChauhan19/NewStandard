@@ -1,0 +1,23 @@
+Title,URL handle,Description,Vendor,Type,Tags,Published on online store,Status,SKU,Option1 name,Option1 value,Price,Inventory tracker,Inventory quantity,Continue selling when out of stock,Fulfillment service,Requires shipping,Weight value (grams),Weight unit for display,Product image URL,Image alt text,Collection
+Race Singlet,race-singlet,<p>Breathable race singlet with a dropped back hem and bound armholes.</p>,New Standard Concept,Race Kit,"drop-001, concept",true,active,NS-RACE-SINGLET-XS,Size,XS,68.00,shopify,5,deny,manual,true,92,g,,,Drop 001
+,race-singlet,,,,,,,NS-RACE-SINGLET-S,Size,S,68.00,shopify,8,deny,manual,true,92,g,,,
+,race-singlet,,,,,,,NS-RACE-SINGLET-M,Size,M,68.00,shopify,14,deny,manual,true,92,g,,,
+,race-singlet,,,,,,,NS-RACE-SINGLET-L,Size,L,68.00,shopify,8,deny,manual,true,92,g,,,
+,race-singlet,,,,,,,NS-RACE-SINGLET-XL,Size,XL,68.00,shopify,4,deny,manual,true,92,g,,,
+Performance Tee,performance-tee,<p>Lightweight short sleeve training tee with flat seams and a relaxed fit.</p>,New Standard Concept,Training,"drop-001, concept",true,active,NS-PERFORMANCE-TEE-XS,Size,XS,54.00,shopify,6,deny,manual,true,140,g,,,Drop 001
+,performance-tee,,,,,,,NS-PERFORMANCE-TEE-S,Size,S,54.00,shopify,8,deny,manual,true,140,g,,,
+,performance-tee,,,,,,,NS-PERFORMANCE-TEE-M,Size,M,54.00,shopify,12,deny,manual,true,140,g,,,
+,performance-tee,,,,,,,NS-PERFORMANCE-TEE-L,Size,L,54.00,shopify,10,deny,manual,true,140,g,,,
+,performance-tee,,,,,,,NS-PERFORMANCE-TEE-XL,Size,XL,54.00,shopify,4,deny,manual,true,140,g,,,
+Running Shorts,running-shorts,"<p>Split running shorts with a soft liner, waist drawcord and an internal key pocket.</p>",New Standard Concept,Race Kit,"drop-001, concept",true,active,NS-RUNNING-SHORTS-XS,Size,XS,72.00,shopify,5,deny,manual,true,118,g,,,Drop 001
+,running-shorts,,,,,,,NS-RUNNING-SHORTS-S,Size,S,72.00,shopify,6,deny,manual,true,118,g,,,
+,running-shorts,,,,,,,NS-RUNNING-SHORTS-M,Size,M,72.00,shopify,12,deny,manual,true,118,g,,,
+,running-shorts,,,,,,,NS-RUNNING-SHORTS-L,Size,L,72.00,shopify,8,deny,manual,true,118,g,,,
+,running-shorts,,,,,,,NS-RUNNING-SHORTS-XL,Size,XL,72.00,shopify,0,deny,manual,true,118,g,,,
+Club Hoodie,club-hoodie,"<p>Heavyweight fleece hoodie for warm-ups, cooldowns and travel days.</p>",New Standard Concept,Club Kit,"drop-001, concept",true,active,NS-CLUB-HOODIE-S,Size,S,92.00,shopify,5,deny,manual,true,530,g,,,Drop 001
+,club-hoodie,,,,,,,NS-CLUB-HOODIE-M,Size,M,92.00,shopify,7,deny,manual,true,530,g,,,
+,club-hoodie,,,,,,,NS-CLUB-HOODIE-L,Size,L,92.00,shopify,7,deny,manual,true,530,g,,,
+,club-hoodie,,,,,,,NS-CLUB-HOODIE-XL,Size,XL,92.00,shopify,3,deny,manual,true,530,g,,,
+Running Cap,running-cap,<p>Adjustable five-panel running cap with a short flexible brim.</p>,New Standard Concept,Accessories,"drop-001, concept",true,active,NS-RUNNING-CAP-ONESIZE,Size,One Size,38.00,shopify,12,deny,manual,true,56,g,,,Drop 001
+Performance Socks,performance-socks,<p>Ribbed crew socks with an airy instep and a cushioned heel and toe.</p>,New Standard Concept,Accessories,"drop-001, concept",true,active,NS-PERFORMANCE-SOCKS-SM,Size,S/M,18.00,shopify,0,deny,manual,true,60,g,,,Drop 001
+,performance-socks,,,,,,,NS-PERFORMANCE-SOCKS-LXL,Size,L/XL,18.00,shopify,0,deny,manual,true,60,g,,,

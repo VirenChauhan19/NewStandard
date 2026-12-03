@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Standard Track Club | Shopify Concept</title>
+<meta name="description" content="An independent running and apparel storefront concept with a collection preview, club stories, and running films.">
+<link rel="icon" type="image/png" sizes="64x64" href="media/new-standard-favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="media/new-standard-touch-icon.png">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/new-standard.css">
+<style>
+:root{--font-body-scale:1;--font-heading-scale:1;--font-body-family:Arial,sans-serif;--font-heading-family:Arial,sans-serif;--font-body-style:normal;--font-body-weight:400;--font-heading-style:normal;--font-heading-weight:700;--gradient-background:#f4f2ec;--color-background:244,242,236;--color-foreground:23,23,20;--color-shadow:23,23,20;--color-button:23,23,20;--color-button-text:244,242,236;--color-link:23,23,20;--color-badge-foreground:244,242,236;--color-badge-background:23,23,20;--color-badge-border:23,23,20;--alpha-button-background:1;--alpha-button-border:1;--inputs-border-width:1px;--inputs-border-opacity:1;--inputs-margin-offset:0px;--inputs-radius:0px;--inputs-radius-outset:0px;--inputs-shadow-opacity:0;--page-width:160rem;--page-width-margin:0rem}
+html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-sizing:inherit}body{display:flex;flex-direction:column;min-height:100%;margin:0;font-size:1.6rem} #store-preview{margin:auto;background:var(--ns-paper);color:var(--ns-ink);border:1px solid var(--ns-line);padding:2.5rem;max-width:min(40rem,90vw)}#store-preview::backdrop{background:rgb(0 0 0 /.5)}
+.ns-demo-wordmark{display:inline-flex;align-items:center;gap:1rem;flex-direction:row}
+.ns-demo-wordmark__image{display:block;width:4.8rem;height:4.8rem;object-fit:contain}
+.ns-demo-wordmark__text{display:flex;flex-direction:column}
+.ns-footer .ns-demo-wordmark__image{width:6rem;height:6rem}
+.ns-hero__media .ns-demo-photo{object-position:54% 48%;filter:saturate(.82)}
+.ns-hero__media:has(.ns-demo-photo:not([hidden]))::after{background:linear-gradient(90deg,rgb(14 14 13 / .78),rgb(14 14 13 / .16) 88%),rgb(14 14 13 / .12)}
+.ns-hero .ns-actions .ns-button{min-height:5.2rem;padding-inline:2.35rem;border-radius:999px;letter-spacing:.075em}
+.ns-hero .ns-actions .ns-button--outline{background:rgb(17 17 15 / .44);border-color:rgb(255 255 255 / .8)}
+.ns-hero .ns-actions .ns-button--outline:hover{background:var(--ns-paper);border-color:var(--ns-paper);color:var(--ns-ink)}
+.ns-hero .ns-actions .ns-button:focus-visible{outline-color:var(--ns-paper)}
+.ns-story__media{overflow:hidden}
+.ns-story__media .ns-demo-story-photo{object-view-box:inset(18% 0 0);object-position:50% 47%;filter:saturate(.78)}
+.ns-drop .ns-demo-drop-note{margin:0;color:var(--ns-muted);font-size:1.1rem}
+.ns-drop .ns-product__media{aspect-ratio:4/5;background:#e8e5df}
+.ns-drop .ns-product__media img{width:79%;height:73%;margin:auto;object-fit:contain;filter:drop-shadow(0 .6rem .65rem rgb(37 31 26 / .12))}
+.ns-drop .ns-product__media .ns-apparel-shorts{width:81%;height:61%}
+.ns-drop .ns-product__info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.7rem}
+.ns-drop .ns-product__info span{color:var(--ns-ink);font-variant-numeric:tabular-nums}
+.ns-drop .ns-product__status{font-size:1.12rem}
+.ns-drop .ns-demo-photo-credit{margin:2.2rem 0 0;color:var(--ns-muted);font-size:1.05rem;text-align:right}
+.ns-demo-photo-credit a{color:inherit;text-underline-offset:.23em}
+#field-notes .ns-wrap{max-width:125rem}
+.ns-dark .ns-demo-film{display:block;position:absolute;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.ns-film__screen[data-ns-film]:has(iframe){min-height:20rem}
+.ns-demo-film:focus-visible{outline-offset:-4px}
+.ns-demo-film img{position:relative;transition:transform .35s ease}
+.ns-demo-film__play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:clamp(5.6rem,6vw,7.2rem);aspect-ratio:1;border:1px solid var(--ns-paper);border-radius:50%;background:var(--ns-ink);color:var(--ns-paper);transition:background-color .2s,color .2s}
+.ns-demo-film__play::after{content:'';margin-left:.35rem;width:0;height:0;border-block:.7rem solid transparent;border-left:1.1rem solid currentColor}
+.ns-demo-film__label{display:inline-flex;align-items:center;gap:.65rem;color:#dbd7cb;font-size:1.2rem;white-space:nowrap}
+.ns-demo-film:focus-visible .ns-demo-film__play{background:var(--ns-paper);color:var(--ns-ink)}
+.ns-demo-film__label:hover,.ns-demo-film__label:focus-visible{text-decoration:underline;text-underline-offset:.3em}
+#field-notes .ns-film__caption{align-items:baseline;flex-direction:row;flex-wrap:wrap;gap:.55rem 1.5rem}
+@media(hover:hover){
+  .ns-demo-film:hover img{transform:scale(1.02)}
+  .ns-demo-film:hover .ns-demo-film__play{background:var(--ns-paper);color:var(--ns-ink)}
+}
+@media(min-width:990px){.ns-hero__title{font-size:clamp(8rem,10.9vw,16.5rem)}}
+@media(max-width:749px){
+  .ns-demo-link-arrow{display:none}
+  .ns-hero .ns-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,36rem)}
+  .ns-hero .ns-actions .ns-button{font-size:1.02rem;min-height:4.8rem;padding-inline:1.2rem;text-align:center}
+  .ns-dark .ns-text-link,.ns-demo-film__label,.ns-footer nav a{display:inline-flex;align-items:center;min-height:4.4rem}
+  .ns-demo-wordmark__image{width:3.7rem;height:3.7rem}
+  .ns-demo-wordmark .ns-wordmark__name{font-size:clamp(1.9rem,6vw,2.5rem)}
+  .ns-hero__media .ns-demo-photo{object-position:50% 49%}
+  .ns-hero__media:has(.ns-demo-photo:not([hidden]))::after{background:linear-gradient(0deg,rgb(14 14 13 / .77),transparent 66%,rgb(14 14 13 / .59))}
+}
+@media(max-width:359px){.ns-hero .ns-actions{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="../assets/new-standard.js" defer></script>
+<noscript><style>.ns-demo-film{pointer-events:none}.ns-demo-film__play{display:none}</style></noscript>
+
+</head>
+<body class="ns-theme ns-custom-type gradient">
+<a class="skip-to-content-link button visually-hidden" href="#MainContent">Skip to content</a>
+<div id="shopify-section-header" class="shopify-section ns-header-section"><link rel="stylesheet" href="../assets/component-search.css">
+
+<header class="ns-header ns-header--overlay" data-ns-header>
+  <div class="ns-wrap ns-header__inner">
+    <details class="ns-mobile-menu" data-ns-menu-details>
+      <summary class="ns-icon" aria-label="Menu">
+        <span class="ns-mobile-menu__open" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-hamburger" viewBox="0 0 18 16"><path fill="currentColor" d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/></svg>
+</span>
+        <span class="ns-mobile-menu__close" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-close" viewBox="0 0 18 17"><path fill="currentColor" d="M.865 15.978a.5.5 0 0 0 .707.707l7.433-7.431 7.579 7.282a.501.501 0 0 0 .846-.37.5.5 0 0 0-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 1 0-.707-.708L8.991 7.853 1.413.573a.5.5 0 1 0-.693.72l7.563 7.268z"/></svg>
+</span>
+      </summary>
+      <nav class="ns-mobile-menu__panel" aria-label="Mobile navigation">
+        <ul class="ns-menu" role="list">
+  
+    <li><a href="#drop">Shop</a></li>
+    <li><a href="index.html#story">About</a></li>
+    <li><a href="index.html#community">Community</a></li>
+    <li><a href="index.html#events">Events</a></li>
+  
+</ul>
+
+        
+      </nav>
+    </details>
+    <a class="ns-wordmark ns-demo-wordmark" href="index.html" aria-label="New Standard Track Club home">
+      <img class="ns-demo-wordmark__image" src="media/new-standard-logo.jpg" width="900" height="900" alt="" onerror="this.hidden=true">
+      <span class="ns-demo-wordmark__text"><span class="ns-wordmark__name">New Standard</span><span class="ns-wordmark__sub">Track Club</span></span>
+    </a>
+
+    <nav class="ns-header__nav" aria-label="Main navigation"><ul class="ns-menu" role="list">
+  
+    <li><a href="#drop">Shop</a></li>
+    <li><a href="index.html#story">About</a></li>
+    <li><a href="index.html#community">Community</a></li>
+    <li><a href="index.html#events">Events</a></li>
+  
+</ul>
+</nav>
+    <div class="ns-header__actions">
+      
+
+
+
+      
+      <a href="#store-preview" data-store-preview class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+        <span class="svg-wrapper"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart-empty" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/></svg>
+</span>
+        <span class="visually-hidden">Cart</span>
+        
+      </a>
+    </div>
+  </div>
+</header>
+
+</div>
+<main id="MainContent" class="content-for-layout" tabindex="-1"><div id="shopify-section-hero" class="shopify-section "><section class="ns-hero ns-dark" aria-labelledby="Hero-hero" style="--ns-shade: 0.25; --ns-mobile-focus: 65%;">
+  <div class="ns-hero__media">
+    <div class="ns-track-art" aria-hidden="true"></div>
+    <img class="ns-demo-photo" src="media/new-standard-track-photo.jpg" width="2560" height="1440" alt="Three New Standard Track Club runners standing together on a track" fetchpriority="high" onerror="this.hidden=true">
+  </div>
+  <div class="ns-wrap ns-hero__inner">
+    <div class="ns-hero__copy">
+      <p class="ns-kicker ns-kicker--line">NEW STANDARD TRACK CLUB</p>
+      <h1 id="Hero-hero" class="ns-display ns-hero__title">SET THE<br />
+STANDARD.</h1>
+      <p class="ns-hero__text">More than miles. More than racing.</p>
+      <div class="ns-actions">
+        <a class="ns-button ns-button--light" href="#drop">Explore the Drop</a>
+        <a class="ns-button ns-button--outline" href="#story">Discover Our Story</a>
+      </div>
+    </div>
+    
+    
+  </div>
+</section>
+</div>
+<div id="shopify-section-drop" class="shopify-section">
+  <section id="drop" class="ns-section ns-drop" aria-labelledby="DropHeading-drop">
+    <div class="ns-wrap">
+      <div class="ns-section-head" data-ns-reveal>
+        <div>
+          <p class="ns-kicker ns-kicker--line">THE FIRST COLLECTION</p>
+          <h2 id="DropHeading-drop" class="ns-display ns-section-title">DROP 001.</h2>
+          <p class="ns-intro">Technical layers for training days and race mornings.</p>
+        </div>
+        <p class="ns-demo-drop-note">Concept apparel &middot; Sample pricing</p>
+      </div>
+      <div class="ns-product-grid">
+        <article class="ns-product">
+          <div class="ns-product__media">
+            <!-- GraphicBurger, https://graphicburger.com/tank-top-psd-mockup/ -->
+            <img src="media/drop-catalog-singlet.webp" width="605" height="900" alt="Charcoal sleeveless singlet shown flat from the front" loading="lazy">
+          </div>
+          <div class="ns-product__info"><h3>Race Singlet</h3><span>$68</span></div>
+          <p class="ns-product__status">Charcoal</p>
+        </article>
+        <article class="ns-product">
+          <div class="ns-product__media">
+            <!-- CRogers, https://purepng.com/photo/30894/clothing-white-tshirt -->
+            <img src="media/drop-catalog-tee.webp" width="860" height="845" alt="White short-sleeve crewneck tee shown flat from the front" loading="lazy">
+          </div>
+          <div class="ns-product__info"><h3>Performance Tee</h3><span>$54</span></div>
+          <p class="ns-product__status">White</p>
+        </article>
+        <article class="ns-product">
+          <div class="ns-product__media">
+            <img class="ns-apparel-shorts" src="media/drop-catalog-shorts.webp" width="640" height="530" alt="Black running shorts with a gathered waistband shown flat from the front" loading="lazy">
+          </div>
+          <div class="ns-product__info"><h3>Running Shorts</h3><span>$72</span></div>
+          <p class="ns-product__status">Black</p>
+        </article>
+        <article class="ns-product">
+          <div class="ns-product__media">
+            <!-- MockupTree, https://mockuptree.com/free/front-hoodie-mockup/ -->
+            <img src="media/drop-catalog-hoodie.webp" width="741" height="900" alt="Gray pullover hoodie with drawstrings and a front pocket shown flat" loading="lazy">
+          </div>
+          <div class="ns-product__info"><h3>Club Hoodie</h3><span>$92</span></div>
+          <p class="ns-product__status">Gray</p>
+        </article>
+      </div>
+      <p class="ns-demo-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Running-shorts-black.png">Shorts photo by Clemens Pfeiffer</a> · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a> · Retouched</p>
+    </div>
+  </section>
+</div>
+<div id="shopify-section-story" class="shopify-section "><section id="story" class="ns-story ns-dark" aria-labelledby="StoryHeading-story">
+  <div class="ns-story__media">
+    <div class="ns-track-art" aria-hidden="true"></div>
+    <img class="ns-demo-story-photo" src="media/new-standard-race-photo.jpg" width="1280" height="720" alt="New Standard runners racing in a cross-country pack" loading="lazy" onerror="this.hidden=true">
+  </div>
+  <div class="ns-story__content" data-ns-reveal>
+    <p class="ns-kicker ns-kicker--line">THE CLUB PHILOSOPHY</p>
+    <h2 id="StoryHeading-story" class="ns-display ns-section-title">CHASING<br />
+SOMETHING<br />
+GREATER.</h2>
+    <div class="ns-prose rte"><p>We started with a few friends and a common route. We kept coming back for the company, the honest miles, and the feeling that there was a little more in us.</p><p>That’s still the club today.</p></div>
+    <a class="ns-text-link" href="#community">Meet the community <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a>
+    
+  </div>
+</section>
+</div>
+<div id="shopify-section-community" class="shopify-section "><section id="community" class="ns-section ns-community" aria-labelledby="EventsHeading-community">
+  <div class="ns-wrap">
+    <div class="ns-section-head" data-ns-reveal>
+      <div>
+        <p class="ns-kicker ns-kicker--line">NEW STANDARD TRACK CLUB</p>
+        <h2 id="EventsHeading-community" class="ns-display ns-section-title">RUN WITH US.</h2>
+        <p class="ns-intro">Club runs, track nights, and race weekends. Find us at the next start line.</p>
+      </div>
+      
+    </div>
+    <div id="events">
+      
+        
+          <ul class="ns-events" role="list"><li class="ns-event" >
+  <div class="ns-event__when">
+    <span class="ns-kicker">GROUP RUN</span>
+    
+      <span>Example session · Saturdays at 8:00 AM</span>
+    
+  </div>
+  <div class="ns-event__details">
+    <h3>Saturday Long Run</h3>
+    <p class="ns-event__location">Riverside Trailhead <span aria-hidden="true">/</span> 8–12 mi</p>
+    <p>An out-and-back with a regroup at the halfway point.</p>
+  </div>
+  
+</li>
+<li class="ns-event" >
+  <div class="ns-event__when">
+    <span class="ns-kicker">TRACK NIGHT</span>
+    
+      <span>Example session · Wednesdays at 6:30 PM</span>
+    
+  </div>
+  <div class="ns-event__details">
+    <h3>Under the Lights</h3>
+    <p class="ns-event__location">Eastside Track <span aria-hidden="true">/</span> 60 min</p>
+    <p>Warm up together, then choose a pace group for intervals.</p>
+  </div>
+  
+</li>
+<li class="ns-event" >
+  <div class="ns-event__when">
+    <span class="ns-kicker">RACE MEETUP</span>
+    
+      <span>Example meetup · Sunday at 7:00 AM</span>
+    
+  </div>
+  <div class="ns-event__details">
+    <h3>Race Morning Shakeout</h3>
+    <p class="ns-event__location">Start Village <span aria-hidden="true">/</span> 3 mi</p>
+    <p>A short shakeout before the start corrals open.</p>
+  </div>
+  
+</li>
+</ul>
+        
+      
+    </div>
+    
+  </div>
+</section>
+</div>
+<div id="shopify-section-media" class="shopify-section "><section id="field-notes" class="ns-section ns-media ns-dark" aria-labelledby="MediaHeading-media">
+  <div class="ns-wrap">
+    <div class="ns-section-head" data-ns-reveal>
+      <div>
+        <p class="ns-kicker ns-kicker--line">THE CLUB JOURNAL</p>
+        <h2 id="MediaHeading-media" class="ns-display ns-section-title">FIELD NOTES.</h2>
+      </div>
+      
+      <a class="ns-text-link" href="https://www.youtube.com/@NewStandardTC">Find us on YouTube <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    
+      <div class="ns-media__grid">
+        
+          <article class="ns-film">
+            <div class="ns-film__screen" data-ns-film>
+              <button type="button" class="ns-demo-film" data-ns-play aria-label="Play The Secret to Getting Faster">
+                <span class="ns-track-art" aria-hidden="true"></span>
+                <img src="media/getting-faster-thumbnail.jpg" width="1280" height="720" alt="" loading="lazy" onerror="this.hidden=true">
+                <span class="ns-demo-film__play" aria-hidden="true"></span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/vgS6TkGaoMk?autoplay=1&amp;playsinline=1" title="The Secret to Getting Faster" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </template>
+            </div>
+            <div class="ns-film__caption">
+              <h3>The secret to getting faster</h3>
+              <a class="ns-demo-film__label" href="https://www.youtube.com/watch?v=vgS6TkGaoMk" target="_blank" rel="noopener" aria-label="Watch The Secret to Getting Faster on YouTube (opens in a new tab)">Watch on YouTube <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        
+      </div>
+    
+  </div>
+</section>
+</div>
+<div id="shopify-section-newsletter" class="shopify-section "><section class="ns-newsletter" aria-labelledby="NewsletterHeading-newsletter">
+  <div class="ns-wrap ns-newsletter__inner">
+    <div data-ns-reveal>
+      <p class="ns-kicker ns-kicker--line">THE CLUB MAILER</p>
+      <h2 id="NewsletterHeading-newsletter" class="ns-display ns-section-title">BE PART OF<br />
+THE STANDARD.</h2>
+    </div>
+    <div>
+      <p class="ns-intro">Get first access to apparel drops and hear about club runs and race meetups.</p>
+      <p class="ns-prose">Email signup is available in the Shopify store preview.</p>
+
+      
+    </div>
+  </div>
+</section>
+</div></main>
+<div id="shopify-section-footer" class="shopify-section "><footer class="ns-footer ns-dark">
+  <div class="ns-wrap">
+    <div class="ns-footer__main">
+      <div class="ns-footer__brand">
+        <a class="ns-wordmark ns-demo-wordmark" href="index.html" aria-label="New Standard Track Club home">
+          <img class="ns-demo-wordmark__image" src="media/new-standard-logo.jpg" width="900" height="900" alt="" loading="lazy" onerror="this.hidden=true">
+          <span class="ns-demo-wordmark__text"><span class="ns-wordmark__name">New Standard</span><span class="ns-wordmark__sub">Track Club</span></span>
+        </a>
+
+        <p>Independent running club and apparel concept.</p>
+      </div>
+      <div class="ns-footer__nav">
+        
+          
+          
+            <nav aria-label="SHOP" >
+              <h2 class="ns-kicker">SHOP</h2>
+              <ul role="list">
+                <li><a href="#drop">All apparel</a></li>
+              </ul>
+            </nav>
+          
+        
+          
+          
+            <nav aria-label="THE CLUB" >
+              <h2 class="ns-kicker">THE CLUB</h2>
+              <ul role="list">
+                <li><a href="index.html#community">Run with us</a></li>
+              </ul>
+            </nav>
+          
+        
+        
+        
+          <nav aria-label="Contact and social media">
+            <h2 class="ns-kicker">CONNECT</h2>
+            <ul role="list">
+              
+              
+              <li><a href="https://www.youtube.com/@NewStandardTC">YouTube <span class="ns-demo-link-arrow" aria-hidden="true">↗</span></a></li>
+              
+            </ul>
+          </nav>
+        
+      </div>
+    </div>
+    <div class="ns-footer__base">
+      <small>© 2026 New Standard</small>
+      
+        <ul role="list">
+          
+            
+          
+        </ul>
+      
+    </div>
+  </div>
+</footer>
+</div>
+<dialog id="store-preview"><h2>Shopify cart</h2><p>The cart opens when the theme is connected to a Shopify store.</p><form method="dialog"><button class="ns-button">Close</button></form></dialog><script>document.querySelector('[data-store-preview]').addEventListener('click',event=>{event.preventDefault();document.querySelector('#store-preview').showModal();});</script>
+</body></html>

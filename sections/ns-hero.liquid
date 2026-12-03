@@ -1,0 +1,60 @@
+{%- liquid
+  assign drop_url = section.settings.primary_url | default: '#drop'
+  assign story_url = section.settings.secondary_url | default: '#story'
+  assign opacity = section.settings.overlay | divided_by: 100.0
+  assign heading_tag = 'h2'
+  if request.page_type == 'index'
+    assign heading_tag = 'h1'
+  endif
+-%}
+<section class="ns-hero ns-dark" aria-labelledby="Hero-{{ section.id }}" style="--ns-shade: {{ opacity }}; --ns-mobile-focus: {{ section.settings.mobile_focus }}%;">
+  <div class="ns-hero__media" aria-hidden="true">
+    {% if section.settings.image != blank %}
+      {% render 'ns-image', image: section.settings.image, loading: 'eager' %}
+    {% elsif section.settings.video != blank and section.settings.video.preview_image != blank %}
+      {% render 'ns-image', image: section.settings.video.preview_image, loading: 'eager' %}
+    {% else %}
+      <div class="ns-track-art"></div>
+    {% endif %}
+    {% if section.settings.video != blank %}
+      <template data-ns-background-video>
+        {{ section.settings.video | video_tag: autoplay: false, muted: true, loop: true, controls: false, preload: 'none', class: 'ns-hero__video' }}
+      </template>
+    {% endif %}
+  </div>
+  <div class="ns-wrap ns-hero__inner">
+    <div class="ns-hero__copy">
+      {% if section.settings.eyebrow != blank %}<p class="ns-kicker ns-kicker--line">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <{{ heading_tag }} id="Hero-{{ section.id }}" class="ns-display ns-hero__title">{{ section.settings.heading | escape | newline_to_br }}</{{ heading_tag }}>
+      {% if section.settings.text != blank %}<p class="ns-hero__text">{{ section.settings.text | escape }}</p>{% endif %}
+      <div class="ns-actions">
+        {% if section.settings.primary_label != blank %}<a class="ns-button ns-button--light" href="{{ drop_url }}">{{ section.settings.primary_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if section.settings.secondary_label != blank %}<a class="ns-button ns-button--outline" href="{{ story_url }}">{{ section.settings.secondary_label | escape }}</a>{% endif %}
+      </div>
+    </div>
+    {% if section.settings.caption != blank %}<p class="ns-hero__caption">{{ section.settings.caption | escape }}</p>{% endif %}
+    {% if section.settings.video != blank %}<button class="ns-hero__toggle" type="button" data-ns-video-toggle hidden>Pause background video</button>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NS · Campaign hero",
+  "limit": 1,
+  "enabled_on": {"templates": ["index"]},
+  "settings": [
+    {"type":"image_picker","id":"image","label":"Background image or video fallback"},
+    {"type":"video","id":"video","label":"Shopify-hosted background video","info":"Use a short clip. Plays muted when motion is allowed."},
+    {"type":"range","id":"overlay","label":"Dark overlay","min":0,"max":70,"step":5,"unit":"%","default":25},
+    {"type":"range","id":"mobile_focus","label":"Mobile horizontal image position","min":0,"max":100,"step":5,"unit":"%","default":65},
+    {"type":"text","id":"eyebrow","label":"Campaign label","default":"NEW STANDARD TRACK CLUB"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"SET THE\nSTANDARD."},
+    {"type":"text","id":"text","label":"Supporting text","default":"More than miles. More than racing."},
+    {"type":"text","id":"primary_label","label":"Primary button label","default":"Explore the Drop"},
+    {"type":"url","id":"primary_url","label":"Primary button link"},
+    {"type":"text","id":"secondary_label","label":"Secondary button label","default":"Discover Our Story"},
+    {"type":"url","id":"secondary_url","label":"Secondary button link"},
+    {"type":"text","id":"caption","label":"Campaign caption"}
+  ],
+  "presets":[{"name":"NS · Campaign hero"}]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "introduction": {
+      "type": "ns-page-title",
+      "settings": {
+        "heading": "ABOUT THE CLUB.",
+        "intro": "A concept for the hours spent training together and the people who keep showing up."
+      }
+    },
+    "story": {
+      "type": "ns-story",
+      "settings": {
+        "link_label": ""
+      }
+    },
+    "media": {
+      "type": "ns-media",
+      "settings": {},
+      "blocks": {
+        "official": {
+          "type": "film",
+          "settings": {
+            "title": "The secret to getting faster",
+            "caption": "Training / New Standard",
+            "video": "https://www.youtube.com/watch?v=vgS6TkGaoMk"
+          }
+        }
+      },
+      "block_order": [
+        "official"
+      ]
+    },
+    "newsletter": {
+      "type": "ns-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "introduction",
+    "story",
+    "media",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,83 @@
+{%- liquid
+  assign definition = metaobjects.ns_event
+  assign entries = definition.values
+  assign now = 'now' | date: '%s' | plus: 0
+  assign strava = section.settings.strava | default: settings.social_strava_link
+  assign events_link = section.settings.events_link | default: pages.events.url
+  assign current_url = page.url | default: routes.root_url
+-%}
+{%- capture event_keys -%}
+  {%- for event in entries -%}
+    {%- if event.starts_at.value != blank -%}
+      {%- assign starts_at = event.starts_at.value | date: '%s' | plus: 0 -%}
+      {%- if section.settings.upcoming_only == false or starts_at >= now -%}
+        {{- starts_at | plus: 100000000000 -}}:{{- forloop.index0 -}}|
+      {%- endif -%}
+    {%- elsif section.settings.include_announcements -%}
+      999999999999:{{- forloop.index0 -}}|
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign event_keys = event_keys | split: '|' | sort -%}
+<section id="{% if request.page_type == 'index' %}community{% else %}Community-{{ section.id }}{% endif %}" class="ns-section ns-community" aria-labelledby="EventsHeading-{{ section.id }}">
+  <div class="ns-wrap">
+    <div class="ns-section-head" data-ns-reveal>
+      <div>
+        {% if section.settings.eyebrow != blank %}<p class="ns-kicker ns-kicker--line">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+        <h2 id="EventsHeading-{{ section.id }}" class="ns-display ns-section-title">{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.text != blank %}<p class="ns-intro">{{ section.settings.text | escape }}</p>{% endif %}
+      </div>
+      {% if events_link != blank and events_link != current_url and section.settings.events_label != blank %}
+        <a class="ns-text-link" href="{{ events_link }}">{{ section.settings.events_label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+    <div id="{% if request.page_type == 'index' %}events{% else %}Events-{{ section.id }}{% endif %}">
+      {% if event_keys.size > 0 %}
+        <ul class="ns-events" role="list">
+          {% for key in event_keys limit: section.settings.limit %}
+            {% assign index = key | split: ':' | last | plus: 0 %}
+            {% render 'ns-event-card', event: entries[index] %}
+          {% endfor %}
+        </ul>
+      {% elsif definition.values_count == 0 or definition == blank %}
+        {% if section.settings.samples and section.blocks.size > 0 %}
+          <ul class="ns-events" role="list">{% for block in section.blocks %}{% render 'ns-event-card', block: block %}{% endfor %}</ul>
+        {% else %}
+          <p class="ns-empty">{{ section.settings.empty_text | escape }}</p>
+        {% endif %}
+      {% else %}
+        <p class="ns-empty">{{ section.settings.empty_text | escape }}</p>
+      {% endif %}
+    </div>
+    {% if strava != blank and section.settings.strava_label != blank %}
+      <a class="ns-button ns-button--outline" href="{{ strava }}">{{ section.settings.strava_label | escape }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"NS · Community and events",
+  "limit":1,
+  "max_blocks":8,
+  "settings":[
+    {"type":"text","id":"eyebrow","label":"Section label","default":"NEW STANDARD TRACK CLUB"},
+    {"type":"text","id":"heading","label":"Heading","default":"RUN WITH US."},
+    {"type":"text","id":"text","label":"Description","default":"Club runs, track nights, and race weekends. Find us at the next start line."},
+    {"type":"range","id":"limit","label":"Maximum entries","min":2,"max":50,"step":1,"default":6},
+    {"type":"checkbox","id":"upcoming_only","label":"Hide past events","default":true},
+    {"type":"checkbox","id":"include_announcements","label":"Show entries without dates as announcements","default":true},
+    {"type":"text","id":"empty_text","label":"Empty calendar message","default":"New dates are coming soon."},
+    {"type":"url","id":"events_link","label":"Events page link"},
+    {"type":"text","id":"events_label","label":"Events link label","default":"View the calendar"},
+    {"type":"url","id":"strava","label":"Override the global Strava link"},
+    {"type":"text","id":"strava_label","label":"Strava link label","default":"Join the club on Strava"},
+    {"type":"checkbox","id":"samples","label":"Show concept previews until events are added","default":false}
+  ],
+  "blocks":[{"type":"sample","name":"Example event","settings":[
+    {"type":"text","id":"title","label":"Name"},{"type":"text","id":"category","label":"Category"},{"type":"text","id":"date_label","label":"Sample date and time"},
+    {"type":"text","id":"location","label":"Location"},{"type":"text","id":"distance","label":"Distance"},
+    {"type":"textarea","id":"description","label":"Description"},{"type":"image_picker","id":"image","label":"Image"}
+  ]}],
+  "presets":[{"name":"NS · Community and events"}]
+}
+{% endschema %}

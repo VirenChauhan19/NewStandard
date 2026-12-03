@@ -1,0 +1,50 @@
+{% if section.settings.enabled or request.design_mode %}
+  <section class="ns-countdown ns-dark ns-section" aria-labelledby="CountdownHeading-{{ section.id }}" data-ns-countdown="{{ section.settings.release | strip | escape }}">
+    {% if section.settings.image != blank %}
+      <div class="ns-countdown__media" aria-hidden="true">{% render 'ns-image', image: section.settings.image %}</div>
+    {% endif %}
+    <div class="ns-wrap ns-countdown__inner">
+      {% if section.settings.eyebrow != blank %}<p class="ns-kicker ns-kicker--line">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 id="CountdownHeading-{{ section.id }}" class="ns-display ns-section-title">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.date_label != blank %}
+        <p>{{ section.settings.date_label | escape }}</p>
+      {% elsif section.settings.release != blank %}
+        <p><time data-ns-release-label datetime="{{ section.settings.release | strip | escape }}">{{ section.settings.release | strip | escape }}</time></p>
+      {% endif %}
+      <dl class="ns-countdown__digits" data-ns-digits hidden aria-hidden="true">
+        <div><dt>Days</dt><dd data-ns-unit="days">00</dd></div>
+        <div><dt>Hours</dt><dd data-ns-unit="hours">00</dd></div>
+        <div><dt>Minutes</dt><dd data-ns-unit="minutes">00</dd></div>
+        <div><dt>Seconds</dt><dd data-ns-unit="seconds">00</dd></div>
+      </dl>
+      <div class="ns-countdown__expired" data-ns-expired hidden>
+        {% if section.settings.expired_text != blank %}<p role="status">{{ section.settings.expired_text | escape }}</p>{% endif %}
+        {% if section.settings.expired_url != blank and section.settings.expired_label != blank %}<a class="ns-button ns-button--light" href="{{ section.settings.expired_url }}">{{ section.settings.expired_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      <div data-ns-notify>
+        {% if section.settings.signup_text != blank %}<p>{{ section.settings.signup_text | escape }}</p>{% endif %}
+        {% render 'ns-newsletter-form', id: section.id, tag: 'drop-notify', button: section.settings.signup_label %}
+      </div>
+      {% if request.design_mode %}<p data-ns-date-error hidden>Enter a valid release date with a timezone offset. Enable this section to display the countdown on the storefront.</p>{% endif %}
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name":"NS · Drop countdown",
+  "settings":[
+    {"type":"checkbox","id":"enabled","label":"Show on storefront","default":false},
+    {"type":"image_picker","id":"image","label":"Background image"},
+    {"type":"text","id":"eyebrow","label":"Section label","default":"NEXT RELEASE"},
+    {"type":"text","id":"heading","label":"Drop name","default":"DROP 002."},
+    {"type":"text","id":"release","label":"Release date and time","info":"Use YYYY-MM-DDTHH:MM:SSZ for UTC or include an offset, such as 2027-06-12T09:00:00-04:00."},
+    {"type":"text","id":"date_label","label":"Date shown to visitors","info":"Include the timezone. Use the same date and time as the release setting."},
+    {"type":"text","id":"signup_text","label":"Signup description","default":"Get an email when the drop opens."},
+    {"type":"text","id":"signup_label","label":"Signup button","default":"Notify me"},
+    {"type":"text","id":"expired_text","label":"Release message","default":"The drop is live."},
+    {"type":"text","id":"expired_label","label":"Release button label","default":"Shop the drop"},
+    {"type":"url","id":"expired_url","label":"Release button link"}
+  ],
+  "presets":[{"name":"NS · Drop countdown"}]
+}
+{% endschema %}

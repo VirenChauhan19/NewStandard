@@ -1,0 +1,41 @@
+{%- liquid
+  if event != blank
+    assign name = event.name.value
+    assign starts_at = event.starts_at.value
+    assign timezone = event.timezone.value | default: 'UTC'
+    assign location = event.location.value
+    assign distance = event.distance.value
+    assign description = event.description.value
+    assign image = event.image.value
+    assign registration = event.registration_url.value
+    assign category = event.category.value
+  else
+    assign name = block.settings.title
+    assign location = block.settings.location
+    assign distance = block.settings.distance
+    assign description = block.settings.description
+    assign image = block.settings.image
+    assign category = block.settings.category
+  endif
+-%}
+<li class="ns-event" {% if block != blank %}{{ block.shopify_attributes }}{% endif %}>
+  <div class="ns-event__when">
+    {% if category != blank %}<span class="ns-kicker">{{ category | escape }}</span>{% endif %}
+    {% if starts_at != blank %}
+      <time datetime="{{ starts_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}" data-ns-event-time="{{ starts_at | date: '%s' }}" data-ns-timezone="{{ timezone | escape }}">{{ starts_at | date: '%b %d, %Y · %H:%M %Z' }}</time>
+    {% elsif block.settings.date_label != blank %}
+      <span>{{ block.settings.date_label | escape }}</span>
+    {% endif %}
+  </div>
+  <div class="ns-event__details">
+    <h3>{{ name | escape }}</h3>
+    {% if location != blank or distance != blank %}<p class="ns-event__location">{{ location | escape }}{% if location != blank and distance != blank %} <span aria-hidden="true">/</span> {% endif %}{{ distance | escape }}</p>{% endif %}
+    {% if description != blank %}<p>{{ description | escape | newline_to_br }}</p>{% endif %}
+  </div>
+  {% if image != blank or registration != blank %}
+    <div class="ns-event__extra">
+      {% if image != blank %}{% render 'ns-image', image: image, sizes: '(min-width: 750px) 180px, 44vw' %}{% endif %}
+      {% if registration != blank %}<a class="ns-text-link" href="{{ registration }}" aria-label="Register for {{ name | escape }}">Register <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  {% endif %}
+</li>

@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "introduction": {
+      "type": "ns-page-title",
+      "settings": {
+        "heading": "THE COMMUNITY.",
+        "intro": "Find your group on the road, at the track, or on race weekend."
+      }
+    },
+    "community": {
+      "type": "ns-events",
+      "settings": {
+        "samples": true,
+        "heading": "RUN WITH US.",
+        "limit": 6
+      },
+      "blocks": {
+        "sampleLongRun": {
+          "type": "sample",
+          "settings": {
+            "title": "Saturday Long Run",
+            "category": "GROUP RUN",
+            "date_label": "Example session · Saturdays at 8:00 AM",
+            "location": "Riverside Trailhead",
+            "distance": "8–12 mi",
+            "description": "An out-and-back with a regroup at the halfway point."
+          }
+        },
+        "sampleTrack": {
+          "type": "sample",
+          "settings": {
+            "title": "Under the Lights",
+            "category": "TRACK NIGHT",
+            "date_label": "Example session · Wednesdays at 6:30 PM",
+            "location": "Eastside Track",
+            "distance": "60 min",
+            "description": "Warm up together, then choose a pace group for intervals."
+          }
+        },
+        "sampleRace": {
+          "type": "sample",
+          "settings": {
+            "title": "Race Morning Shakeout",
+            "category": "RACE MEETUP",
+            "date_label": "Example meetup · Sunday at 7:00 AM",
+            "location": "Start Village",
+            "distance": "3 mi",
+            "description": "A short shakeout before the start corrals open."
+          }
+        }
+      },
+      "block_order": [
+        "sampleLongRun",
+        "sampleTrack",
+        "sampleRace"
+      ]
+    },
+    "newsletter": {
+      "type": "ns-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "introduction",
+    "community",
+    "newsletter"
+  ]
+}

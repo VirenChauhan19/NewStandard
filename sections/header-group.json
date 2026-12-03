@@ -1,0 +1,13 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "ns-header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

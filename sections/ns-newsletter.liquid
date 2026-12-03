@@ -1,0 +1,26 @@
+<section class="ns-newsletter" aria-labelledby="NewsletterHeading-{{ section.id }}">
+  <div class="ns-wrap ns-newsletter__inner">
+    <div data-ns-reveal>
+      {% if section.settings.eyebrow != blank %}<p class="ns-kicker ns-kicker--line">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h2 id="NewsletterHeading-{{ section.id }}" class="ns-display ns-section-title">{{ section.settings.heading | escape | newline_to_br }}</h2>
+    </div>
+    <div>
+      {% if section.settings.text != blank %}<p class="ns-intro">{{ section.settings.text | escape }}</p>{% endif %}
+      {% render 'ns-newsletter-form', id: section.id, button: section.settings.button %}
+      {% if shop.privacy_policy != blank %}<a class="ns-newsletter__privacy" href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name":"NS · Newsletter",
+  "limit":1,
+  "settings":[
+    {"type":"text","id":"eyebrow","label":"Section label","default":"THE CLUB MAILER"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"BE PART OF\nTHE STANDARD."},
+    {"type":"text","id":"text","label":"Signup description","default":"Get first access to apparel drops and hear about club runs and race meetups."},
+    {"type":"text","id":"button","label":"Button label","default":"Sign me up"}
+  ],
+  "presets":[{"name":"NS · Newsletter"}]
+}
+{% endschema %}

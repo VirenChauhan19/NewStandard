@@ -1,0 +1,33 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "ns-footer",
+      "settings": {},
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "SHOP",
+            "feature": "shop"
+          }
+        },
+        "club": {
+          "type": "menu",
+          "settings": {
+            "heading": "THE CLUB",
+            "feature": "club"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "club"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

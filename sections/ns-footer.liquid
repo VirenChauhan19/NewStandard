@@ -1,0 +1,84 @@
+<footer class="ns-footer ns-dark">
+  <div class="ns-wrap">
+    <div class="ns-footer__main">
+      <div class="ns-footer__brand">
+        {% render 'ns-wordmark' %}
+        {% if section.settings.note != blank %}<p>{{ section.settings.note | escape }}</p>{% endif %}
+      </div>
+      <div class="ns-footer__nav">
+        {% for block in section.blocks %}
+          {% liquid
+            assign fallback = ''
+            assign fallback_label = block.settings.heading
+            case block.settings.feature
+              when 'shop'
+                assign fallback = routes.all_products_collection_url
+                assign fallback_label = 'All apparel'
+              when 'club'
+                assign fallback = pages.community.url | default: routes.root_url
+                if pages.community.url == blank
+                  assign fallback = fallback | append: '#community'
+                endif
+                assign fallback_label = 'Run with us'
+            endcase
+          %}
+          {% if block.settings.menu.links.size > 0 or fallback != blank %}
+            <nav aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="ns-kicker">{{ block.settings.heading | escape }}</h2>
+              <ul role="list">
+                {% if block.settings.menu.links.size > 0 %}
+                  {% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}
+                {% else %}<li><a href="{{ fallback }}">{{ fallback_label | escape }}</a></li>{% endif %}
+              </ul>
+            </nav>
+          {% endif %}
+        {% endfor %}
+        {% assign contact = section.settings.contact_url | default: pages.contact.url %}
+        {% if contact != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_strava_link != blank %}
+          <nav aria-label="Contact and social media">
+            <h2 class="ns-kicker">{{ section.settings.social_heading | escape }}</h2>
+            <ul role="list">
+              {% if contact != blank %}<li><a href="{{ contact }}">{{ section.settings.contact_label | escape }}</a></li>{% endif %}
+              {% if settings.social_instagram_link != blank %}<li><a href="{{ settings.social_instagram_link }}">Instagram ↗</a></li>{% endif %}
+              {% if settings.social_youtube_link != blank %}<li><a href="{{ settings.social_youtube_link }}">YouTube ↗</a></li>{% endif %}
+              {% if settings.social_strava_link != blank %}<li><a href="{{ settings.social_strava_link }}">Strava ↗</a></li>{% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+    </div>
+    <div class="ns-footer__base">
+      <small>© {{ 'now' | date: '%Y' }} {{ settings.ns_brand_name | default: shop.name | escape }}</small>
+      {% if section.settings.show_policies or section.settings.legal_menu.links.size > 0 %}
+        <ul role="list">
+          {% if section.settings.legal_menu.links.size > 0 %}
+            {% for link in section.settings.legal_menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}
+          {% elsif section.settings.show_policies %}
+            {% for policy in shop.policies %}{% if policy != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}{% endfor %}
+          {% endif %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name":"NS · Footer",
+  "limit":1,
+  "max_blocks":4,
+  "enabled_on":{"groups":["footer"]},
+  "settings":[
+    {"type":"text","id":"note","label":"Brand note","default":"Independent running club and apparel concept."},
+    {"type":"text","id":"social_heading","label":"Contact and social column heading","default":"CONNECT"},
+    {"type":"text","id":"contact_label","label":"Contact label","default":"Contact"},
+    {"type":"url","id":"contact_url","label":"Contact link"},
+    {"type":"checkbox","id":"show_policies","label":"Show Shopify policies when no legal menu is selected","default":true},
+    {"type":"link_list","id":"legal_menu","label":"Legal and policy menu"}
+  ],
+  "blocks":[{"type":"menu","name":"Link column","settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Explore"},
+    {"type":"link_list","id":"menu","label":"Menu"},
+    {"type":"select","id":"feature","label":"Fallback links","default":"none","options":[{"value":"none","label":"None"},{"value":"shop","label":"Shop"},{"value":"club","label":"Community"}]}
+  ]}]
+}
+{% endschema %}

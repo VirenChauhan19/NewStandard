@@ -1,0 +1,18 @@
+{%- comment -%}Responsive image with a local campaign fallback for the concept theme.{%- endcomment -%}
+{%- liquid
+  assign alt_text = image.alt | default: alt | default: ''
+  assign image_loading = loading | default: 'lazy'
+  assign responsive_sizes = sizes | default: '100vw'
+-%}
+{%- if image != blank -%}
+  {%- if image_loading == 'eager' -%}
+    {{ image | image_url: width: 2400 | image_tag: widths: '400, 640, 850, 1100, 1440, 1680, 2000, 2400', sizes: responsive_sizes, alt: alt_text, loading: 'eager', fetchpriority: 'high', class: class }}
+  {%- else -%}
+    {{ image | image_url: width: 1800 | image_tag: widths: '320, 480, 640, 850, 1100, 1440, 1800', sizes: responsive_sizes, alt: alt_text, loading: 'lazy', class: class }}
+  {%- endif -%}
+{%- elsif fallback != blank -%}
+  <img src="{{ fallback | asset_url }}"
+    {% if fallback_small != blank %}srcset="{{ fallback_small | asset_url }} 800w, {{ fallback | asset_url }} {{ width }}w" sizes="{{ responsive_sizes }}"{% endif %}
+    width="{{ width | default: 1000 }}" height="{{ height | default: 800 }}" alt="{{ alt_text | escape }}"
+    loading="{{ image_loading }}"{% if image_loading == 'eager' %} fetchpriority="high"{% endif %}{% if class != blank %} class="{{ class }}"{% endif %}>
+{%- endif -%}

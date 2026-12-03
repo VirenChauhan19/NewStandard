@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ns-hero",
+      "settings": {}
+    },
+    "drop": {
+      "type": "ns-drop",
+      "settings": {
+        "samples": true
+      },
+      "blocks": {
+        "sampleSinglet": {
+          "type": "sample",
+          "settings": {
+            "title": "Race Singlet",
+            "price": "$68",
+            "asset": "singlet"
+          }
+        },
+        "sampleTee": {
+          "type": "sample",
+          "settings": {
+            "title": "Performance Tee",
+            "price": "$54",
+            "asset": "tee"
+          }
+        },
+        "sampleShorts": {
+          "type": "sample",
+          "settings": {
+            "title": "Running Shorts",
+            "price": "$72",
+            "asset": "shorts"
+          }
+        },
+        "sampleHoodie": {
+          "type": "sample",
+          "settings": {
+            "title": "Club Hoodie",
+            "price": "$92",
+            "asset": "hoodie"
+          }
+        }
+      },
+      "block_order": [
+        "sampleSinglet",
+        "sampleTee",
+        "sampleShorts",
+        "sampleHoodie"
+      ]
+    },
+    "countdown": {
+      "type": "ns-countdown",
+      "settings": {},
+      "disabled": true
+    },
+    "story": {
+      "type": "ns-story",
+      "settings": {}
+    },
+    "community": {
+      "type": "ns-events",
+      "settings": {
+        "samples": true,
+        "limit": 3
+      },
+      "blocks": {
+        "sampleLongRun": {
+          "type": "sample",
+          "settings": {
+            "title": "Saturday Long Run",
+            "category": "GROUP RUN",
+            "date_label": "Example session · Saturdays at 8:00 AM",
+            "location": "Riverside Trailhead",
+            "distance": "8–12 mi",
+            "description": "An out-and-back with a regroup at the halfway point."
+          }
+        },
+        "sampleTrack": {
+          "type": "sample",
+          "settings": {
+            "title": "Under the Lights",
+            "category": "TRACK NIGHT",
+            "date_label": "Example session · Wednesdays at 6:30 PM",
+            "location": "Eastside Track",
+            "distance": "60 min",
+            "description": "Warm up together, then choose a pace group for intervals."
+          }
+        },
+        "sampleRace": {
+          "type": "sample",
+          "settings": {
+            "title": "Race Morning Shakeout",
+            "category": "RACE MEETUP",
+            "date_label": "Example meetup · Sunday at 7:00 AM",
+            "location": "Start Village",
+            "distance": "3 mi",
+            "description": "A short shakeout before the start corrals open."
+          }
+        }
+      },
+      "block_order": [
+        "sampleLongRun",
+        "sampleTrack",
+        "sampleRace"
+      ]
+    },
+    "media": {
+      "type": "ns-media",
+      "settings": {},
+      "blocks": {
+        "official": {
+          "type": "film",
+          "settings": {
+            "title": "The secret to getting faster",
+            "caption": "Training / New Standard",
+            "video": "https://www.youtube.com/watch?v=vgS6TkGaoMk"
+          }
+        }
+      },
+      "block_order": [
+        "official"
+      ]
+    },
+    "newsletter": {
+      "type": "ns-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "drop",
+    "countdown",
+    "story",
+    "community",
+    "media",
+    "newsletter"
+  ]
+}

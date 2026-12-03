@@ -1,0 +1,7 @@
+.local-tools/
+.dawn-v15.5.0.zip
+.shopify/
+*.zip
+node_modules/
+/preview/media/
+/_site/

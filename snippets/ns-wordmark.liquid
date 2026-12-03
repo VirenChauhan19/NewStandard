@@ -1,0 +1,9 @@
+{%- assign club_name = settings.ns_brand_name | default: shop.name -%}
+<a class="ns-wordmark" href="{{ routes.root_url }}" aria-label="{{ club_name | escape }} — home"{% if settings.logo != blank %} style="--ns-logo-width: {{ settings.logo_width }}px;"{% endif %}>
+  {% if settings.logo != blank %}
+    {{ settings.logo | image_url: width: 480 | image_tag: widths: '120, 160, 240, 320, 480', width: settings.logo_width, class: 'ns-wordmark__image', alt: club_name }}
+  {% else %}
+    <span class="ns-wordmark__name">{{ club_name | escape }}</span>
+    {% if settings.ns_brand_subtitle != blank %}<span class="ns-wordmark__sub">{{ settings.ns_brand_subtitle | escape }}</span>{% endif %}
+  {% endif %}
+</a>

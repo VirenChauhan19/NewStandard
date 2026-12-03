@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "introduction": {
+      "type": "ns-page-title",
+      "settings": {
+        "heading": "GET IN TOUCH.",
+        "intro": "For apparel questions, club inquiries, and collaborations."
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "introduction",
+    "contact"
+  ]
+}
