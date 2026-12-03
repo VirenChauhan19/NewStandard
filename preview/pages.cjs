@@ -177,7 +177,7 @@ function renderTeamGear() {
                 <ul class="ns-team-gear__items" role="list">
                   ${items.map(({ settings: item }) => `
                     <li data-ns-gear-category="${escapeHtml(item.gear_group || item.category)}">
-                      <a class="ns-team-gear__item" href="${escapeHtml(item.url)}">
+                      <a class="ns-team-gear__item" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                         ${item.image_asset ? `<img src="assets/${escapeHtml(item.image_asset)}" width="480" height="480" alt="" loading="lazy" decoding="async">` : ''}
                         <p class="ns-kicker">${escapeHtml([item.brand, item.category].filter(Boolean).join(' / '))}</p>
                         <h3>${escapeHtml(item.title)}</h3>

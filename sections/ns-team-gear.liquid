@@ -83,7 +83,7 @@
             {%- if item.settings.title == blank or item.settings.url == blank -%}{%- continue -%}{%- endif -%}
             {%- if item.settings.athlete == teammate.settings.athlete or item.settings.athlete == 'all' -%}
               <li data-ns-gear-category="{{ item.settings.gear_group | default: item.settings.category | escape }}"{% if item.settings.athlete != 'all' or forloop.parentloop.first %} {{ item.shopify_attributes }}{% endif %}>
-                <a class="ns-team-gear__item" href="{{ item.settings.url | escape }}">
+                <a class="ns-team-gear__item" href="{{ item.settings.url | escape }}" target="_blank" rel="noopener noreferrer">
                   {% render 'ns-image', image: item.settings.image, fallback: item.settings.image_asset, width: 480, height: 480, sizes: '(min-width: 750px) 33vw, 45vw' %}
                   <p class="ns-kicker">
                     {{ item.settings.brand | escape }}{% if item.settings.brand != blank and item.settings.category != blank %} / {% endif %}{{ item.settings.category | escape }}
