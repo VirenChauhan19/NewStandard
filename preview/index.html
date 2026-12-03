@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171714" media="(max-width: 749px)">
 <title>New Standard Track Club | Shopify Concept</title>
 <meta name="description" content="An independent running and apparel storefront concept with a collection preview, club stories, and running films.">
 <link rel="icon" type="image/png" sizes="64x64" href="media/new-standard-favicon.png">
@@ -50,6 +51,10 @@ html{box-sizing:border-box;font-size:62.5%;height:100%}*,*::before,*::after{box-
 }
 @media(min-width:990px){.ns-hero__title{font-size:clamp(8rem,10.9vw,16.5rem)}}
 @media(max-width:749px){
+  html{overscroll-behavior-y:none}
+  html,body.ns-theme{background-color:var(--ns-ink)}
+  #MainContent{background-color:var(--ns-paper)}
+  .ns-footer{padding-bottom:1.2rem}
   .ns-demo-link-arrow{display:none}
   .ns-hero .ns-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,36rem)}
   .ns-hero .ns-actions .ns-button{font-size:1.02rem;min-height:4.8rem;padding-inline:1.2rem;text-align:center}
@@ -370,13 +375,6 @@ THE STANDARD.</h2>
     </div>
     <div class="ns-footer__base">
       <small>© 2026 New Standard</small>
-      
-        <ul role="list">
-          
-            
-          
-        </ul>
-      
     </div>
   </div>
 </footer>
